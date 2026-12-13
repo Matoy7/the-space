@@ -75,7 +75,7 @@ function DesktopHeader({ current }: { current: Page }) {
         </a>
       </h1>
       <nav aria-label="קטגוריות" className="ms-8 flex lg:ms-12 xl:ms-20">
-        <ul className="flex items-stretch gap-5 lg:gap-10 xl:gap-12">
+        <ul className="flex items-stretch gap-4 lg:gap-10 xl:gap-12">
           {categories.map(({ name }) => {
             const active = current === "home" && name === category
             return (
@@ -100,7 +100,7 @@ function DesktopHeader({ current }: { current: Page }) {
         </ul>
       </nav>
       {/* RTL: last in the row = far left (bell), as in the reference. */}
-      <div className="ms-auto flex items-center gap-3">
+      <div className="ms-auto flex items-center gap-2">
         {/* No accounts exist yet: shown like the bell, without pretending to sign anyone in. */}
         <button
           aria-label="אזור אישי"
@@ -366,7 +366,7 @@ function FeaturedRetreats() {
       <div aria-label="ריטריטים נבחרים" className={cardRail} role="list">
         {selectedRetreats.map((event) => (
           <div className="flex shrink-0 snap-start" key={event.id} role="listitem">
-            <EventCard event={event} size="wide" />
+            <EventCard event={event} size="rail" />
           </div>
         ))}
       </div>
@@ -384,9 +384,9 @@ const footerLinks = [
 function SiteFooter() {
   const year = new Date().getFullYear()
   return (
-    <footer className="rounded-t-feature bg-sand px-4 pt-8 pb-[calc(env(safe-area-inset-bottom)+24px)] lg:pt-12">
-      {/* Lines up with the home content (the shared 960px column). */}
-      <div className="lg:mx-auto lg:max-w-[992px] lg:px-4">
+    <footer className="rounded-t-sheet bg-sand px-4 pt-8 pb-[calc(env(safe-area-inset-bottom)+24px)] lg:pt-12">
+      {/* Lines up with every page's content column (max-w-content, 960px). */}
+      <div className="lg:mx-auto lg:max-w-content">
       <Logo className="h-20" />
       <p className="mt-4 max-w-[34ch] text-meta text-ink-muted">
         אירועי וולנס, סדנאות וריטריטים מכל הארץ, מרוכזים במקום אחד — כדי שיהיה קל למצוא את מה שמתאים לכם.
@@ -506,9 +506,8 @@ function SiteShell({ current, children }: { current: Page; children: ReactNode }
 function HomePage() {
   return (
     <SiteShell current="home">
-      {/* Desktop: every row (hero, upcoming, regions, retreats) fills one shared 960px column — 992px minus the
-          sections' 16px gutters — so their edges line up. */}
-      <main className="flex flex-col gap-8 pt-2 pb-8 md:pt-8 lg:mx-auto lg:w-full lg:max-w-[992px] lg:gap-12 lg:pt-18 lg:pb-16">
+      {/* Desktop: every row (hero, upcoming, regions, retreats) fills the shared page column (index.css: max-w-page). */}
+      <main className="flex flex-col gap-8 pt-4 pb-12 md:pt-8 lg:mx-auto lg:w-full lg:max-w-page lg:gap-12 lg:pt-12 lg:pb-16">
         <CategoryStrip />
         <FeaturedCarousel slides={featuredRetreats} />
         <UpcomingEvents />

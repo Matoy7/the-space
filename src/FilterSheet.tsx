@@ -28,7 +28,7 @@ const isoToday = () => {
 function Section({ title, id, children }: { title: string; id: string; children: ReactNode }) {
   return (
     <section aria-labelledby={id} className="border-t border-line pt-6 first:border-t-0 first:pt-0">
-      <h3 className="text-title font-semibold text-ink" id={id}>
+      <h3 className="text-title font-bold text-ink" id={id}>
         {title}
       </h3>
       <div className="mt-4">{children}</div>
@@ -126,7 +126,7 @@ export default function FilterSheet({
       <div
         aria-labelledby={`${id}-title`}
         aria-modal="true"
-        className={`absolute inset-x-0 bottom-0 mx-auto flex h-[75dvh] max-w-xl max-h-[calc(100dvh-env(safe-area-inset-top)-24px)] min-h-[min(480px,calc(100dvh-24px))] flex-col rounded-t-feature bg-surface shadow-card ${
+        className={`absolute inset-x-0 bottom-0 mx-auto flex h-[75dvh] max-w-xl max-h-[calc(100dvh-env(safe-area-inset-top)-24px)] min-h-[min(480px,calc(100dvh-24px))] flex-col rounded-t-sheet bg-surface shadow-card ${
           dragging ? "" : "transition-transform duration-300 ease-out motion-reduce:transition-none"
         }`}
         id="filter-sheet"
@@ -193,20 +193,20 @@ export default function FilterSheet({
             </div>
             {draft.date === "custom" && (
               <div className="mt-4 grid grid-cols-2 gap-4">
-                <label className="flex flex-col gap-2 text-meta font-medium text-ink-muted">
+                <label className="flex flex-col gap-2 text-meta font-semibold text-ink-muted">
                   מתאריך
                   <input
-                    className="h-12 w-full min-w-0 rounded-xl border border-line bg-canvas px-3 text-body text-ink"
+                    className="h-12 w-full min-w-0 rounded-card border border-line bg-canvas px-4 text-body text-ink"
                     min={isoToday()}
                     onChange={(e) => update({ from: e.target.value })}
                     type="date"
                     value={draft.from}
                   />
                 </label>
-                <label className="flex flex-col gap-2 text-meta font-medium text-ink-muted">
+                <label className="flex flex-col gap-2 text-meta font-semibold text-ink-muted">
                   עד תאריך
                   <input
-                    className="h-12 w-full min-w-0 rounded-xl border border-line bg-canvas px-3 text-body text-ink"
+                    className="h-12 w-full min-w-0 rounded-card border border-line bg-canvas px-4 text-body text-ink"
                     min={draft.from || isoToday()}
                     onChange={(e) => update({ to: e.target.value })}
                     type="date"

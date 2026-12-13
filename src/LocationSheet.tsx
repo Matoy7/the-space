@@ -162,7 +162,7 @@ export default function LocationSheet({
       <div
         aria-labelledby={titleId}
         aria-modal="true"
-        className={`absolute inset-x-0 bottom-0 mx-auto max-w-xl rounded-t-feature bg-surface pb-[calc(env(safe-area-inset-bottom)+16px)] ${
+        className={`absolute inset-x-0 bottom-0 mx-auto max-w-xl rounded-t-sheet bg-surface pb-[calc(env(safe-area-inset-bottom)+16px)] ${
           dragging ? "" : "transition-transform duration-300 ease-out motion-reduce:transition-none"
         }`}
         id="location-sheet"
@@ -179,7 +179,7 @@ export default function LocationSheet({
           onPointerUp={onDragEnd}
         >
           <span aria-hidden="true" className="mx-auto block h-1 w-10 rounded-full bg-ink/15" />
-          <h2 className="mt-4 text-center text-title font-semibold text-ink" id={titleId}>
+          <h2 className="mt-2 text-center text-heading font-bold text-ink" id={titleId}>
             אזור
           </h2>
         </div>
@@ -222,7 +222,7 @@ export default function LocationSheet({
                   style={{ height: ROW }}
                 >
                   <span
-                    className={`block text-[24px] leading-8 whitespace-nowrap ${
+                    className={`block text-heading whitespace-nowrap ${
                       isCentre ? "font-semibold text-ink" : "font-normal text-ink-muted"
                     }`}
                     style={rowStyle(distance)}

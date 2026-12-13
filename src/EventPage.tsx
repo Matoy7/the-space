@@ -42,7 +42,7 @@ function About({ text }: { text: string }) {
 
   return (
     <section className="border-t border-ink/10 py-6">
-      <h2 className="text-title font-bold text-ink">על האירוע</h2>
+      <h2 className="text-heading font-bold text-ink">על האירוע</h2>
       <p className={`mt-2 text-body text-ink ${expanded ? "" : "line-clamp-3"}`} id="event-about" ref={ref}>
         {text}
       </p>
@@ -67,7 +67,7 @@ function HostRow({ host }: { host: Host }) {
     <section aria-label="מדריך האירוע" className="border-t border-ink/10 py-4">
       {/* The whole row opens the instructor's profile. */}
       <a
-        className="-mx-2 flex items-center gap-4 rounded-card px-2 py-2 transition-colors active:bg-sand"
+        className="-mx-2 flex items-center gap-4 rounded-card p-2 transition-colors active:bg-sand"
         href={hostHref(host.id)}
       >
         {host.photo ? (
@@ -81,9 +81,9 @@ function HostRow({ host }: { host: Host }) {
           </span>
         )}
         <div className="min-w-0 flex-1">
-          <h2 className="text-body font-bold text-ink">
+          <h3 className="text-title font-bold text-ink">
             {host.role}: {host.name}
-          </h2>
+          </h3>
           {host.bio && <p className="text-meta text-ink-muted">{host.bio}</p>}
         </div>
         <ChevronForwardIcon className="text-ink-muted" />
@@ -137,8 +137,8 @@ export default function EventPage({ event, onBack }: { event: SiteEvent; onBack:
 
   return (
     <div className="min-h-full bg-surface pb-[calc(env(safe-area-inset-bottom)+96px)]">
-      {/* Desktop (lg): the page is a centred 768px column; the photo (≤512px source) stays sharp at that width. */}
-      <div className="relative h-[207px] overflow-hidden bg-hero lg:mx-auto lg:mt-6 lg:h-[360px] lg:max-w-3xl lg:rounded-feature">
+      {/* Desktop (lg): photo and panel fill the shared content column (index.css: max-w-content). */}
+      <div className="relative h-[208px] overflow-hidden bg-hero lg:mx-auto lg:mt-12 lg:h-[360px] lg:max-w-content lg:rounded-card">
         <Photo alt="" className="size-full object-cover" src={event.image} />
         <div className="absolute inset-x-4 top-[calc(env(safe-area-inset-top)+16px)] flex items-start justify-between">
           <button aria-label="חזרה" className={heroControl} onClick={onBack} type="button">
@@ -152,8 +152,8 @@ export default function EventPage({ event, onBack }: { event: SiteEvent; onBack:
         </div>
       </div>
 
-      <main className="relative -mt-6 rounded-t-feature bg-surface px-4 pt-4 lg:mx-auto lg:max-w-3xl lg:px-8 lg:pt-6">
-        <h1 className="text-center text-headline font-bold text-ink">{event.title}</h1>
+      <main className="relative -mt-6 rounded-t-sheet bg-surface px-4 pt-6 lg:mx-auto lg:max-w-content lg:px-8">
+        <h1 className="text-center text-display font-bold text-ink lg:text-display-lg">{event.title}</h1>
         {event.subtitle && <p className="mt-1 text-center text-body text-ink-muted">{event.subtitle}</p>}
 
         <ul className="mt-4 divide-y divide-ink/10">
@@ -190,9 +190,9 @@ export default function EventPage({ event, onBack }: { event: SiteEvent; onBack:
             title={related.sameArea ? `עוד ב${event.area}` : "אירועים נוספים"}
           />
           {/* Desktop (lg): a grid — a rail with no scrollbar is hard to move with a mouse. */}
-          <div className="-mx-4 mt-4 flex snap-x snap-mandatory gap-2 overflow-x-auto overscroll-x-contain scroll-px-4 px-4 pb-2 lg:mx-0 lg:grid lg:grid-cols-3 lg:gap-4 lg:overflow-visible lg:px-0">
+          <div className="-mx-4 mt-4 flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain scroll-px-4 px-4 pb-2 lg:mx-0 lg:grid lg:grid-cols-3 lg:gap-6 lg:overflow-visible lg:px-0 lg:pb-0">
             {relatedItems.map((item) => (
-              <EventCard event={item} key={item.id} size="compact" />
+              <EventCard event={item} key={item.id} size="rail" />
             ))}
           </div>
         </section>
@@ -208,8 +208,8 @@ export default function EventPage({ event, onBack }: { event: SiteEvent; onBack:
         </p>
       )}
 
-      <div className="fixed inset-x-0 bottom-0 z-20 rounded-t-feature bg-surface px-4 py-4 pb-[calc(env(safe-area-inset-bottom)+16px)] shadow-[0_-4px_16px_-4px_rgba(45,38,30,0.12)]">
-        <div className="flex items-center justify-between gap-4 lg:mx-auto lg:max-w-3xl lg:px-4">
+      <div className="fixed inset-x-0 bottom-0 z-20 rounded-t-sheet bg-surface px-4 py-4 pb-[calc(env(safe-area-inset-bottom)+16px)] shadow-[0_-4px_16px_-4px_rgba(45,38,30,0.12)]">
+        <div className="flex items-center justify-between gap-4 lg:mx-auto lg:max-w-content lg:px-4">
           {priceText ? (
             <div className="min-w-0">
               <p className="text-meta text-ink-muted">מחיר למשתתף</p>

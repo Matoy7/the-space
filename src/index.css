@@ -1,10 +1,26 @@
 @import "tailwindcss";
 
 /*
- * HaMerchav design tokens.
- * Spacing: Tailwind's 4px base unit; use even steps (2=8px, 4=16, 6=24, 8=32, 10=40, 12=48).
- * Odd step 1 (4px) is reserved for optical micro-adjustments.
- * Type: nothing visible below 15px (text-meta).
+ * HaMerchav design system — one set of rules for every page, mobile and desktop.
+ *
+ * Spacing (8-point grid): Tailwind's 4px unit in even steps only —
+ *   2=8px · 4=16 · 6=24 · 8=32 · 12=48 · 16=64.
+ *   4px (step 1) only between tightly coupled text lines and icon+label pairs.
+ *   Page gutter 16px (px-4) on every screen; card padding 16px (p-4);
+ *   gap between cards 16px (mobile) / 24px (lg); between page sections 32px / 48px (lg).
+ * Layout: every page sits in the same desktop column — max-w-page (992px = 960px content + 16px gutters);
+ *   full-bleed blocks inside it (heroes, panels) use max-w-content (960px).
+ *   Forms and long reading text cap at max-w-reading (640px).
+ * Type (one family, Assistant; nothing visible below 15px):
+ *   h1 page title   text-display lg:text-display-lg, bold
+ *   h2 section      text-heading, bold
+ *   h3 card/item    text-title, bold
+ *   body            text-body · secondary/meta text-meta
+ *   buttons         text-body semibold · chips text-meta medium · field labels text-meta semibold
+ * Radius: rounded-card (16) for every in-page box — cards, panels, heroes, images, fields;
+ *   rounded-sheet (24) only for surfaces attached to a screen edge (sheets, footer, page panels);
+ *   rounded-control (pill) for buttons, chips and badges.
+ * Controls: 48px (h-12) buttons and fields; 40px (h-10) chips and secondary actions; 44px icon buttons.
  */
 @theme {
   --font-sans: "Assistant", system-ui, sans-serif;
@@ -44,12 +60,6 @@
   --text-display: 28px;
   --text-display--line-height: 36px;
   --text-display--letter-spacing: -0.4px;
-  --text-headline: 32px;
-  --text-headline--line-height: 40px;
-  --text-headline--letter-spacing: -0.5px;
-  --text-page-title: 36px;
-  --text-page-title--line-height: 44px;
-  --text-page-title--letter-spacing: -0.5px;
   --text-display-lg: 40px;
   --text-display-lg--line-height: 48px;
   --text-display-lg--letter-spacing: -0.5px;
@@ -57,7 +67,12 @@
   /* Radius scale */
   --radius-control: 9999px;
   --radius-card: 16px;
-  --radius-feature: 24px;
+  --radius-sheet: 24px;
+
+  /* Layout columns */
+  --container-page: 992px;
+  --container-content: 960px;
+  --container-reading: 640px;
 
   /* Elevation: one restrained level */
   --shadow-card: 0 1px 2px rgba(45, 38, 30, 0.04), 0 4px 16px -4px rgba(45, 38, 30, 0.08);

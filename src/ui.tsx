@@ -73,7 +73,7 @@ const registrationLabels: Record<RegistrationState, string> = {
 export function RegisterButton({ event, className = "" }: { event: SiteEvent; className?: string }) {
   const state = registrationState(event)
   const label = registrationLabels[state]
-  const base = `inline-flex h-12 w-46 shrink-0 items-center justify-center rounded-control bg-olive text-body font-medium whitespace-nowrap text-white ${className}`
+  const base = `inline-flex h-12 w-46 shrink-0 items-center justify-center rounded-control bg-olive text-body font-semibold whitespace-nowrap text-white ${className}`
   if (state === "open") {
     return (
       <a

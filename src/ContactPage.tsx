@@ -7,7 +7,7 @@ export const CONTACT_EMAIL = "yotam.eliraz@gmail.com"
 /** Closing section of the About page, linking to the contact page. */
 export function ContactCta() {
   return (
-    <section aria-labelledby="contact-cta-title" className="mt-10 border-t border-ink/10 pt-8 text-center">
+    <section aria-labelledby="contact-cta-title" className="mt-12 border-t border-ink/10 pt-8 text-center">
       <h2 className="text-heading font-bold text-ink" id="contact-cta-title">
         יש משהו שנרצה לשמוע מכם
       </h2>
@@ -86,7 +86,7 @@ export default function ContactPage() {
     onChange: update(key),
     "aria-invalid": errors[key] ? true : undefined,
     "aria-describedby": errors[key] ? `${id}-${key}-error` : undefined,
-    className: `block w-full rounded-xl border bg-surface px-4 text-body text-ink placeholder:text-ink-muted/80 ${
+    className: `block w-full rounded-card border bg-surface px-4 text-body text-ink placeholder:text-ink-muted/80 ${
       errors[key] ? "border-accent" : "border-line"
     } ${extra}`,
   })
@@ -99,22 +99,23 @@ export default function ContactPage() {
     )
 
   return (
-    <main className="pt-2 pb-12 lg:mx-auto lg:w-full lg:max-w-xl lg:pt-8 lg:pb-16">
-      <div className="px-3">
-        <img alt="" className="aspect-[450/252] w-full rounded-card object-cover" src={contactPhoto} />
+    <main className="pt-4 pb-12 md:pt-8 lg:mx-auto lg:w-full lg:max-w-page lg:pt-12 lg:pb-16">
+      {/* Page hero: the same 176px / 256px (lg) block as the join and instructors pages. */}
+      <div className="px-4">
+        <img alt="" className="h-44 w-full rounded-card object-cover shadow-card lg:h-64" src={contactPhoto} />
       </div>
 
-      <div className="mt-6 px-6 text-center">
-        <h1 className="text-display-lg font-bold text-ink">צור קשר</h1>
-        <p className="text-[17px] leading-6 text-ink/70">נשמח לשמוע מכם.</p>
+      <div className="mx-auto mt-6 max-w-reading px-4 text-center">
+        <h1 className="text-display font-bold text-ink lg:text-display-lg">צור קשר</h1>
+        <p className="mt-1 text-body text-ink-muted">נשמח לשמוע מכם.</p>
       </div>
 
-      <form className="mt-3 flex flex-col gap-3 px-6" noValidate onSubmit={submit}>
+      <form className="mx-auto mt-6 flex max-w-reading flex-col gap-4 px-4" noValidate onSubmit={submit}>
         <div>
           <label className="sr-only" htmlFor={`${id}-name`}>
             שם מלא
           </label>
-          <input autoComplete="name" placeholder="שם מלא" type="text" {...control("name", "h-11")} />
+          <input autoComplete="name" placeholder="שם מלא" type="text" {...control("name", "h-12")} />
           {error("name")}
         </div>
         <div>
@@ -122,7 +123,7 @@ export default function ContactPage() {
             נייד
           </label>
           {/* Phone inputs default to LTR in browsers; keep the Hebrew placeholder right-aligned like the other fields. */}
-          <input autoComplete="tel" dir="rtl" inputMode="tel" placeholder="נייד" type="tel" {...control("phone", "h-11")} />
+          <input autoComplete="tel" dir="rtl" inputMode="tel" placeholder="נייד" type="tel" {...control("phone", "h-12")} />
           {error("phone")}
         </div>
         <div>
@@ -134,7 +135,7 @@ export default function ContactPage() {
         </div>
 
         <button
-          className={`mt-1 flex h-12 w-full items-center justify-center rounded-control bg-olive text-body font-medium text-white active:bg-olive-pressed ${pressable}`}
+          className={`flex h-12 w-full items-center justify-center rounded-control bg-olive text-body font-semibold text-white active:bg-olive-pressed ${pressable}`}
           type="submit"
         >
           שליחת הודעה
@@ -146,7 +147,7 @@ export default function ContactPage() {
         </p>
       </form>
 
-      <p className="mt-6 px-6 text-center text-meta text-ink-muted">
+      <p className="mt-6 px-4 text-center text-meta text-ink-muted">
         או כתבו לנו ישירות:{" "}
         <a className="font-semibold text-accent underline-offset-4 active:underline" dir="ltr" href={`mailto:${CONTACT_EMAIL}`}>
           {CONTACT_EMAIL}

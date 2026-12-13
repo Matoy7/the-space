@@ -72,13 +72,13 @@ function Step({
   return (
     <section
       aria-labelledby={id}
-      className="flex overflow-hidden rounded-feature border border-line/60 bg-surface shadow-card"
+      className="flex overflow-hidden rounded-card border border-line/60 bg-surface shadow-card"
     >
       <div className="min-w-0 flex-1 p-4">
-        <header className="flex items-start gap-3">
+        <header className="flex items-start gap-4">
           <span
             aria-hidden="true"
-            className="flex size-9 shrink-0 items-center justify-center rounded-full bg-olive-soft text-title font-bold text-olive-ink"
+            className="flex size-10 shrink-0 items-center justify-center rounded-full bg-olive-soft text-title font-bold text-olive-ink"
           >
             {number}
           </span>
@@ -176,7 +176,7 @@ export default function JoinPage() {
     onChange: update(key),
     "aria-invalid": errors[key] ? true : undefined,
     "aria-describedby": errors[key] ? `${id}-${key}-error` : undefined,
-    className: `block w-full min-w-0 rounded-xl border bg-canvas/60 px-4 text-body text-ink placeholder:text-ink-muted/80 ${
+    className: `block w-full min-w-0 rounded-card border bg-canvas/60 px-4 text-body text-ink placeholder:text-ink-muted/80 ${
       errors[key] ? "border-accent" : "border-line"
     } ${extra}`,
   })
@@ -201,12 +201,12 @@ export default function JoinPage() {
     )
 
   return (
-    <main className="pt-2 pb-12 lg:mx-auto lg:w-full lg:max-w-3xl lg:pt-6 lg:pb-16">
-      <section className="relative mx-4 h-44 overflow-hidden rounded-feature bg-sand shadow-card lg:h-64">
+    <main className="pt-4 pb-12 md:pt-8 lg:mx-auto lg:w-full lg:max-w-page lg:pt-12 lg:pb-16">
+      <section className="relative mx-4 h-44 overflow-hidden rounded-card bg-sand shadow-card lg:h-64">
         <Photo alt="" className="absolute inset-0 size-full object-cover" src={photo("retreat-galilee.jpg")} />
         {/* RTL: the text sits on the right, so the shade runs from the right edge. */}
         <div className="absolute inset-0 bg-gradient-to-l from-black/65 via-black/30 to-transparent" />
-        <div className="relative flex h-full max-w-[68%] flex-col justify-center px-5 text-white">
+        <div className="relative flex h-full max-w-[68%] flex-col justify-center px-6 text-white">
           <h1 className="text-display font-bold lg:text-display-lg">מצטרפים למרחב</h1>
           <p className="mt-1 text-body text-white/90">
             הציגו את העשייה שלכם והגיעו לאנשים שמחפשים את החוויה שאתם מציעים.
@@ -214,9 +214,9 @@ export default function JoinPage() {
         </div>
       </section>
 
-      <form className="mx-4 mt-4 flex flex-col gap-4" noValidate onSubmit={submit}>
+      <form className="mx-4 mt-6 flex flex-col gap-4 lg:gap-6" noValidate onSubmit={submit}>
         <Step number={1} subtitle="פרטי הקשר הבסיסיים שלכם" title="נעים להכיר">
-          <div className="grid grid-cols-1 gap-4 min-[420px]:grid-cols-3 min-[420px]:gap-3">
+          <div className="grid grid-cols-1 gap-4 min-[420px]:grid-cols-3">
             <div className="min-w-0">
               {label("name", "שם מלא", true)}
               <input autoComplete="name" placeholder="איך קוראים לך?" required type="text" {...control("name")} />
@@ -291,7 +291,7 @@ export default function JoinPage() {
               type="file"
             />
             {photoUrl ? (
-              <div className="flex items-center gap-3 rounded-xl border border-line bg-canvas/60 p-3">
+              <div className="flex items-center gap-4 rounded-card border border-line bg-canvas/60 p-4">
                 <img alt="תצוגה מקדימה של תמונת הפרופיל" className="size-16 shrink-0 rounded-full object-cover" src={photoUrl} />
                 <div className="flex min-w-0 flex-1 flex-col gap-1">
                   <span className="truncate text-meta text-ink" dir="auto">
@@ -309,11 +309,11 @@ export default function JoinPage() {
               </div>
             ) : (
               <label
-                className="flex cursor-pointer flex-col items-center justify-center gap-1 rounded-xl border border-dashed border-line bg-canvas/40 px-4 py-6 text-center active:bg-sand"
+                className="flex cursor-pointer flex-col items-center justify-center gap-1 rounded-card border border-dashed border-line bg-canvas/40 p-6 text-center active:bg-sand"
                 htmlFor={`${id}-photo`}
               >
                 <ImagePlusIcon className="text-olive" size={32} />
-                <span className="mt-1 text-meta font-semibold text-olive-ink">העלאת תמונה</span>
+                <span className="mt-2 text-meta font-semibold text-olive-ink">העלאת תמונה</span>
                 <span className="text-meta text-ink-muted">מומלץ לבחור תמונה ברורה שלכם</span>
               </label>
             )}

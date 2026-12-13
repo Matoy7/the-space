@@ -150,7 +150,7 @@ export default function SideDrawer({
         </nav>
 
         <section aria-labelledby={`${titleId}-guides`} className="mx-6 mt-8 border-t border-ink/10 pt-8">
-          <h3 className="text-meta font-medium text-ink-muted" id={`${titleId}-guides`}>
+          <h3 className="text-meta font-semibold text-ink-muted" id={`${titleId}-guides`}>
             למדריכים
           </h3>
           <a

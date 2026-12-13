@@ -50,7 +50,7 @@ export function EventListPage({
   }, [title])
 
   return (
-    <main className="px-4 pt-4 pb-12 lg:mx-auto lg:w-full lg:max-w-6xl lg:px-8 lg:pt-8 lg:pb-16">
+    <main className="px-4 pt-4 pb-12 md:pt-8 lg:mx-auto lg:w-full lg:max-w-page lg:pt-12 lg:pb-16">
       <div className="flex items-center gap-2">
         <button
           aria-label="חזרה"
@@ -60,7 +60,7 @@ export function EventListPage({
         >
           <ChevronBackIcon />
         </button>
-        <h1 className="min-w-0 flex-1 text-display font-bold text-ink">{title}</h1>
+        <h1 className="min-w-0 flex-1 text-display font-bold text-ink lg:text-display-lg">{title}</h1>
         {filtered && (
           // Icon-only trigger for the location / date / price sheet; a dot marks applied filters.
           <button
@@ -77,7 +77,7 @@ export function EventListPage({
             {active && (
               <span
                 aria-hidden="true"
-                className="absolute end-1.5 top-1.5 size-2 rounded-full bg-accent ring-2 ring-header-control"
+                className="absolute end-2 top-2 size-2 rounded-full bg-accent ring-2 ring-header-control"
               />
             )}
           </button>
@@ -100,7 +100,7 @@ export function EventListPage({
         </div>
       ) : (
         <>
-          <ul aria-label={title} className="mt-4 flex flex-col gap-4 md:grid md:grid-cols-2 lg:mt-6 lg:grid-cols-3 lg:gap-6">
+          <ul aria-label={title} className="mt-6 flex flex-col gap-4 md:grid md:grid-cols-2 lg:grid-cols-3 lg:gap-6">
             {all.slice(0, visible).map((event) => (
               <li key={event.id}>
                 <EventCard event={event} size="list" />
