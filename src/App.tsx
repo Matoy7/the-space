@@ -507,7 +507,7 @@ function HomePage() {
   return (
     <SiteShell current="home">
       {/* Desktop (lg): the same sections in a centred 1280px column, the hero well below the header (reference). */}
-      <main className="flex flex-col gap-8 pt-2 pb-8 md:pt-8 lg:mx-auto lg:w-full lg:max-w-7xl lg:gap-12 lg:px-4 lg:pt-18 lg:pb-16 min-[1344px]:px-0">
+      <main className="flex flex-col gap-8 pt-2 pb-8 md:pt-8 lg:mx-auto lg:w-full lg:max-w-7xl lg:gap-12 lg:px-4 lg:pt-18 lg:pb-16 min-[84rem]:px-0">
         <CategoryStrip />
         <FeaturedCarousel slides={featuredRetreats} />
         <UpcomingEvents />
