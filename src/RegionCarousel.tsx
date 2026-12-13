@@ -15,7 +15,7 @@ const regionCards = discoveryRegions
   .filter((r) => r.count > 0)
 
 /**
- * "לגלות פעילויות לפי אזור": cards built exactly like the event cards (3:2 photo on top, the same body below), in the
+ * "פעילויות לפי אזור": cards built exactly like the event cards (3:2 photo on top, the same body below), in the
  * same rail / three-column grid as the other home rows; each opens that region's vertical listing ("#/region/<id>"). The round button scrolls one card on.
  */
 export default function RegionCarousel() {
@@ -49,7 +49,7 @@ export default function RegionCarousel() {
       {/* h-10: the same header height as the other rows (their "הצג הכל" link is 40px tall). */}
       <header className="flex h-10 items-center px-4">
         <h2 className="text-heading font-bold text-ink" id="regions-title">
-          לגלות פעילויות לפי אזור
+          פעילויות לפי אזור
         </h2>
       </header>
       <div className="relative">
