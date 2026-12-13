@@ -163,7 +163,7 @@ function AppHeader({
   onOpenMenu: () => void
 }) {
   return (
-    <header className="sticky top-0 z-10 bg-header pt-[env(safe-area-inset-top)] md:bg-page">
+    <header className="sticky top-0 z-10 bg-header pt-[env(safe-area-inset-top)]">
       <DesktopHeader current={current} />
       {/* Mobile (< md): compact bar. Equal 1fr side columns keep the logo centred on the viewport. */}
       <div className="grid h-16 grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 px-4 md:hidden">
@@ -557,7 +557,7 @@ function App() {
       {route.name === "event" ? (
         <>
           {/* md+: the same 96px site header as every other page (phones keep the event's full-bleed photo). */}
-          <header className="sticky top-0 z-10 hidden bg-page md:block">
+          <header className="sticky top-0 z-10 hidden bg-header md:block">
             <DesktopHeader current="event" />
           </header>
           <EventPage event={events[route.id]} key={route.id} onBack={goBack} />

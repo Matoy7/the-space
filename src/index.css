@@ -41,6 +41,7 @@
   --color-olive-soft: #e8e6dc;
   --color-olive-ink: #313526;
   --color-hero: #292524;
+  /* Site header on every screen: a warm cream a step deeper than the page (#fdf7f3), so the bar reads as its own band. */
   --color-header: #f8f2ec;
   --color-header-control: #f0e7de;
 
