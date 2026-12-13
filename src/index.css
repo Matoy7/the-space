@@ -46,6 +46,13 @@
   --color-header: #f0e7de;
   --color-header-control: #f0e7de;
 
+  /* Footer: deep earth brown with ivory type */
+  --color-footer: #49382e;
+  --color-footer-ink: #f5e9d9;
+  --color-footer-muted: #d8c8b8;
+  --color-footer-line: #806b5c;
+  --color-footer-hover: #c47b5d;
+
   /* Type scale (size / line-height) */
   --text-meta: 15px;
   --text-meta--line-height: 22px;

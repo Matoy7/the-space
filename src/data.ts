@@ -23,6 +23,8 @@ export const largeImage = (src: string): string | undefined => largeBySmall[src]
 /* Photos under hd/ are 4× AI upscales (Real-ESRGAN x4plus) of the original small Figma exports. */
 export const images = {
   logo: asset("logo.svg"),
+  // The same artwork in the footer's ivory (#F5E9D9) for the dark footer — only the colour differs.
+  logoLight: asset("logo-light.svg"),
   wellness: asset("hd/2af54.jpg"),
   community: asset("hd/089e8.jpg"),
   retreats: asset("hd/71e6d.jpg"),
