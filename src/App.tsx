@@ -3,6 +3,7 @@ import AboutPage from "./AboutPage"
 import EventCard from "./EventCard"
 import HostPage from "./HostPage"
 import HostsPage from "./HostsPage"
+import Logo from "./Logo"
 import JoinPage from "./JoinPage"
 import RegionCarousel from "./RegionCarousel"
 import ListingPage, { EventListPage } from "./ListingPage"
@@ -69,7 +70,7 @@ function DesktopHeader({ current }: { current: Page }) {
     <div className="mx-4 hidden h-20 items-stretch border-b border-line/70 px-4 md:flex lg:mx-6 lg:px-6 min-[1680px]:mx-auto min-[1680px]:max-w-[1632px]">
       <h1 className="flex shrink-0 items-center">
         <a aria-label="המרחב — לעמוד הבית" className="flex items-center" href="#">
-          <img alt="המרחב" className="h-12 w-auto" height={48} src={images.logo} width={145} />
+          <Logo className="h-[68px]" />
         </a>
       </h1>
       <nav aria-label="קטגוריות" className="ms-8 flex lg:ms-10 xl:ms-20">
@@ -149,7 +150,7 @@ function AppHeader({
         </button>
         {/* Same logo asset and size as the footer. */}
         <h1 className="justify-self-center">
-          <img alt="המרחב" className="h-10 w-auto" height={40} src={images.logo} width={121} />
+          <Logo className="h-12" />
         </h1>
         <button aria-label="התראות" className={`${headerControl} w-10 justify-self-end`} type="button">
           <BellIcon />
@@ -385,7 +386,7 @@ function SiteFooter() {
     <footer className="rounded-t-feature bg-sand px-4 pt-8 pb-[calc(env(safe-area-inset-bottom)+24px)] lg:pt-12">
       {/* Lines up with the home content (centred 1280px column, 16px inset). */}
       <div className="lg:mx-auto lg:max-w-7xl lg:px-4">
-      <img alt="המרחב" className="h-10 w-auto" height={40} src={images.logo} width={121} />
+      <Logo className="h-20" />
       <p className="mt-4 max-w-[34ch] text-meta text-ink-muted">
         אירועי וולנס, סדנאות וריטריטים מכל הארץ, מרוכזים במקום אחד — כדי שיהיה קל למצוא את מה שמתאים לכם.
       </p>

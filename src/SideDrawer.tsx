@@ -1,8 +1,8 @@
 import { useEffect, useId, useRef } from "react"
 import { CloseIcon } from "./icons"
+import Logo from "./Logo"
 import { trapTab, useModal } from "./useModal"
 
-const logoSrc = `${import.meta.env.BASE_URL}assets/77585.png`
 
 type NavItem = { label: string; target?: string }
 
@@ -113,7 +113,7 @@ export default function SideDrawer({
       >
         <div className="flex h-16 shrink-0 items-center justify-between ps-6 pe-4">
           <h2 className="m-0" id={titleId}>
-            <img alt="המרחב" className="h-10 w-auto" height={40} src={logoSrc} width={121} />
+            <Logo className="h-12" />
           </h2>
           <button
             aria-label="סגירה"

@@ -32,7 +32,7 @@ const css = `
   body { background: #f4efeb; color: #221e1b; font-family: Assistant, sans-serif; direction: rtl; }
   .frame { position: absolute; inset: 0; padding: 56px; display: flex; gap: 56px; align-items: center; }
   .text { flex: 1; min-width: 0; display: flex; flex-direction: column; height: 100%; }
-  .logo { height: 72px; width: auto; align-self: flex-start; }
+  .logo { height: 104px; width: auto; align-self: flex-start; }
   .photo { flex: none; border-radius: 32px; object-fit: cover; box-shadow: 0 2px 4px rgba(45,38,30,.06), 0 12px 32px -8px rgba(45,38,30,.18); }
   .muted { color: #6b645c; }
   .accent { color: #8c442d; }
@@ -47,7 +47,7 @@ function homeHtml(): string {
     .stack .photo { width: 520px; height: 247px; }
   </style></head><body><div class="frame">
     <div class="text" style="justify-content:center">
-      <img class="logo" style="height:104px" src="${fileUrl("public/assets/77585.png")}">
+      <img class="logo" style="height:150px" src="${fileUrl("public/assets/logo.svg")}">
       <p style="margin-top:40px;font-size:52px;font-weight:700;line-height:1.15">אירועי וולנס, סדנאות<br>וריטריטים מכל הארץ</p>
       <p class="muted" style="margin-top:20px;font-size:34px;line-height:1.3">מרוכזים במקום אחד — כדי שיהיה קל<br>למצוא את מה שמתאים לכם.</p>
     </div>
@@ -62,7 +62,7 @@ function eventHtml(e: SiteEvent): string {
     .photo { width: 540px; height: 518px; }
   </style></head><body><div class="frame">
     <div class="text">
-      <img class="logo" src="${fileUrl("public/assets/77585.png")}">
+      <img class="logo" src="${fileUrl("public/assets/logo.svg")}">
       <div style="margin-top:auto">
         <p class="clamp2" style="font-size:76px;font-weight:700;line-height:1.1;letter-spacing:-1px">${esc(e.title)}</p>
         ${e.subtitle ? `<p class="muted clamp2" style="margin-top:16px;font-size:34px;line-height:1.3">${esc(e.subtitle)}</p>` : ""}
