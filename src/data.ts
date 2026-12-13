@@ -20,14 +20,15 @@ const largeBySmall: Record<string, string> = {
 
 export const largeImage = (src: string): string | undefined => largeBySmall[src]
 
+/* Photos under hd/ are 4× AI upscales (Real-ESRGAN x4plus) of the original small Figma exports. */
 export const images = {
   logo: asset("77585.png"),
-  wellness: asset("2af54.png"),
-  community: asset("089e8.png"),
-  retreats: asset("71e6d.png"),
-  workshops: asset("19244.png"),
-  meditation: asset("80ed4.png"),
-  yoga: asset("6d380.png"),
+  wellness: asset("hd/2af54.jpg"),
+  community: asset("hd/089e8.jpg"),
+  retreats: asset("hd/71e6d.jpg"),
+  workshops: asset("hd/19244.jpg"),
+  meditation: asset("hd/80ed4.jpg"),
+  yoga: asset("hd/6d380.jpg"),
 }
 
 export type Host = {
@@ -112,7 +113,7 @@ export const events: Record<string, SiteEvent> = {
     area: "תל אביב",
     dates: { month: 4, from: 19 },
     time: "19:30",
-    image: asset("bcf2e.png"),
+    image: asset("hd/bcf2e.jpg"),
   },
   "desert-vipassana": {
     id: "desert-vipassana",
@@ -130,7 +131,7 @@ export const events: Record<string, SiteEvent> = {
     location: "גליל עליון",
     area: "גליל עליון",
     dates: { month: 11, from: 16 }, // was "16-16 בנובמבר"
-    image: asset("45898.png"),
+    image: asset("hd/45898.jpg"),
   },
   "nature-connection": {
     id: "nature-connection",

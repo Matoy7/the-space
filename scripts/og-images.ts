@@ -12,13 +12,16 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs"
 import { dirname, resolve } from "node:path"
 import { fileURLToPath, pathToFileURL } from "node:url"
 import { formatEventDates } from "../src/dates"
-import { events, type SiteEvent } from "../src/data"
+import { events, largeImage, type SiteEvent } from "../src/data"
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..")
 const out = resolve(root, "public/og")
 const fileUrl = (p: string) => pathToFileURL(resolve(root, p)).href
-/** "/assets/x.png" (app path) → file URL of public/assets/x.png */
-const photo = (appPath: string) => fileUrl(`public/assets/${appPath.split("/assets/")[1]}`)
+/** "/assets/x.png" (app path) → file URL of public/assets/x.png, using the photo's large version when there is one. */
+const photo = (appPath: string) => {
+  const best = largeImage(appPath) ?? appPath
+  return fileUrl(`public/assets/${best.split("/assets/")[1]}`)
+}
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
 
 const css = `

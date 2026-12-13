@@ -44,7 +44,7 @@ export function mailtoUrl(f: Fields): string {
   return `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
 }
 
-const contactPhoto = `${import.meta.env.BASE_URL}assets/contact-hero.jpg`
+const contactPhoto = `${import.meta.env.BASE_URL}assets/hd/contact-hero.jpg`
 
 /* Layout follows the approved reference: photo with rounded corners, centred title + subtitle, placeholder-only
    fields (labels kept for screen readers) and a full-width olive send button. */

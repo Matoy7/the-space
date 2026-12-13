@@ -236,7 +236,7 @@ export default function JoinPage() {
           </div>
         </Step>
 
-        <Step image={{ src: photo("about-mat.jpg"), focus: "22% 50%" }} number={2} subtitle="המידע שיוצג באינדקס המדריכים" title="הפרופיל המקצועי שלכם">
+        <Step image={{ src: photo("hd/about-mat.jpg"), focus: "22% 50%" }} number={2} subtitle="המידע שיוצג באינדקס המדריכים" title="הפרופיל המקצועי שלכם">
           <div>
             {label("displayName", "איך להציג אתכם?")}
             <input autoComplete="organization" placeholder="שם מקצועי או שם העסק" type="text" {...control("displayName")} />
@@ -321,7 +321,7 @@ export default function JoinPage() {
           </div>
         </Step>
 
-        <Step image={{ src: photo("contact-hero.jpg"), focus: "35% 50%" }} number={3} subtitle="פרטים שיעזרו לאנשים להכיר אתכם וליצור איתכם קשר" title="איך אפשר למצוא אתכם?">
+        <Step image={{ src: photo("hd/contact-hero.jpg"), focus: "35% 50%" }} number={3} subtitle="פרטים שיעזרו לאנשים להכיר אתכם וליצור איתכם קשר" title="איך אפשר למצוא אתכם?">
           <div>
             {label("links", "קישורים")}
             <input dir="rtl" placeholder="אתר, אינסטגרם או וואטסאפ" type="text" {...control("links")} />

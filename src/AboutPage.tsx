@@ -24,10 +24,10 @@ export default function AboutPage() {
         <img
           alt="אישה יושבת מול הים בשקיעה"
           className="row-span-2 size-full rounded-lg object-cover"
-          src={photo("about-nature.jpg")}
+          src={photo("hd/about-nature.jpg")}
         />
-        <img alt="מזרן יוגה מגולגל" className="size-full rounded-lg object-cover" src={photo("about-mat.jpg")} />
-        <img alt="ענף זית באור השקיעה" className="size-full rounded-lg object-cover" src={photo("about-olive.jpg")} />
+        <img alt="מזרן יוגה מגולגל" className="size-full rounded-lg object-cover" src={photo("hd/about-mat.jpg")} />
+        <img alt="ענף זית באור השקיעה" className="size-full rounded-lg object-cover" src={photo("hd/about-olive.jpg")} />
       </div>
 
       <p className="mt-3 text-meta leading-[1.7] text-ink">
