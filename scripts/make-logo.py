@@ -1,7 +1,8 @@
 """HaMerchav logo: a ring that is solid on top and dissolves into organic particles towards a narrow
 bottom opening (an echo of the letter ח), framing the word "המרחב" in Varela Round. Writes an SVG.
 Usage: python3 scripts/make-logo.py VarelaRound.ttf public/assets/logo.svg 7
-       python3 scripts/make-logo.py VarelaRound.ttf public/favicon.svg 7 --icon   (tab-icon weight)
+       python3 scripts/make-logo.py VarelaRound.ttf public/favicon.svg 7 --icon --no-text   (tab icon: ring only —
+       at 16–32px the word can't be read, so the tab shows just the dissolving ring)
 Font: Varela Round (SIL OFL), Hebrew subset from `npm pack @fontsource/varela-round` (woff2 → ttf with fontTools).
 Needs: pip install fonttools brotli uharfbuzz. The seed (7) fixes the particle layout."""
 import sys, math, random
@@ -15,6 +16,7 @@ font_path, out_path = sys.argv[1], sys.argv[2]
 rng = random.Random(int(sys.argv[3]) if len(sys.argv) > 3 else 7)
 # "--icon": the same mark drawn for 16–32px tab icons — heavier ring and letters, fewer, larger particles.
 ICON = "--icon" in sys.argv
+NO_TEXT = "--no-text" in sys.argv
 INK = "#383838"
 CX, CY, R, W = 500.0, 500.0, 400.0, (78.0 if ICON else 40.0)  # ring centre, centre-line radius, stroke width
 
@@ -83,6 +85,6 @@ pad = 6
 vx, vy = math.floor(min(xs) - pad), math.floor(min(ys) - pad)
 vw, vh = math.ceil(max(xs) + pad) - vx, math.ceil(max(ys) + pad) - vy
 svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{vx} {vy} {vw} {vh}" role="img" aria-label="המרחב">'
-       f'<title>המרחב</title>{arc}<g fill="{INK}">{text_svg}{dots_svg}</g></svg>\n')
+       f'<title>המרחב</title>{arc}<g fill="{INK}">{"" if NO_TEXT else text_svg}{dots_svg}</g></svg>\n')
 open(out_path, "w").write(svg)
 print(f"dots={len(dots)} text_h={(by1-by0)*s:.0f} stem≈{stem:.0f} ring_w={W:.0f} viewBox={vx} {vy} {vw} {vh} bytes={len(svg)}")
