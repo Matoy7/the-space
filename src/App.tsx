@@ -62,7 +62,7 @@ const headerNav: HeaderNavItem[] = [
 /* ---------- Sections ---------- */
 
 /** Shared header control: 40px, fully rounded, warm-beige surface, 20px ink icon. */
-const headerControl = `flex h-10 items-center justify-center rounded-control bg-header-control text-ink active:bg-line ${pressable}`
+const headerControl = `flex h-10 items-center justify-center rounded-control bg-sand text-ink active:bg-line ${pressable}`
 
 /** The selected category (mobile circle strip, desktop header nav). Selection is visual only: events have no
     category data yet. */
@@ -134,14 +134,14 @@ function DesktopHeader({ current }: { current: Page }) {
         {/* No accounts exist yet: shown like the bell, without pretending to sign anyone in. */}
         <button
           aria-label="אזור אישי"
-          className={`flex size-11 items-center justify-center rounded-full bg-header-control text-accent hover:bg-line ${pressable}`}
+          className={`flex size-11 items-center justify-center rounded-full bg-sand text-accent hover:bg-line ${pressable}`}
           type="button"
         >
           <UserIcon size={24} />
         </button>
         <button
           aria-label="התראות"
-          className={`flex size-11 items-center justify-center rounded-full text-ink hover:bg-header-control ${pressable}`}
+          className={`flex size-11 items-center justify-center rounded-full text-ink hover:bg-sand ${pressable}`}
           type="button"
         >
           <BellIcon size={26} />
