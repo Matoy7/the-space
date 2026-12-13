@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState, type ReactNode, type RefObject } from "react"
+import { createContext, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode, type RefObject } from "react"
 import AboutPage from "./AboutPage"
 import EventCard from "./EventCard"
 import HostPage from "./HostPage"
@@ -24,7 +24,7 @@ import {
   upcomingIds,
   type SiteEvent,
 } from "./data"
-import { BellIcon, MenuIcon } from "./icons"
+import { BellIcon, MenuIcon, UserIcon } from "./icons"
 import { SectionHeader, pressable } from "./ui"
 
 const featuredRetreats = byIds(featuredIds)
@@ -51,19 +51,90 @@ const categories = [
 /** Shared header control: 40px, fully rounded, warm-beige surface, 20px ink icon. */
 const headerControl = `flex h-10 items-center justify-center rounded-control bg-header-control text-ink active:bg-line ${pressable}`
 
+/** The selected category (mobile circle strip, desktop header nav). Selection is visual only: events have no
+    category data yet. */
+const CategoryContext = createContext<{ category: string; setCategory: (name: string) => void }>({
+  category: categories[0].name,
+  setCategory: () => {},
+})
+
+type Page = "home" | "about" | "contact" | "listing" | "host" | "hosts" | "join"
+
+/** Desktop / tablet header (md+): logo on the right, the categories as a horizontal nav, profile and bell on the
+    left; a thin brown underline marks the active category. No hamburger and no category circles here. */
+function DesktopHeader({ current }: { current: Page }) {
+  const { category, setCategory } = useContext(CategoryContext)
+  return (
+    // The divider sits on this inset row (not the full-width header), so it stops short of the edges as in the reference.
+    <div className="mx-4 hidden h-20 items-stretch border-b border-line/70 px-4 md:flex lg:mx-6 lg:px-6 min-[1680px]:mx-auto min-[1680px]:max-w-[1632px]">
+      <h1 className="flex shrink-0 items-center">
+        <a aria-label="המרחב — לעמוד הבית" className="flex items-center" href="#">
+          <img alt="המרחב" className="h-12 w-auto" height={48} src={images.logo} width={145} />
+        </a>
+      </h1>
+      <nav aria-label="קטגוריות" className="ms-8 flex lg:ms-10 xl:ms-20">
+        <ul className="flex items-stretch gap-5 lg:gap-9 xl:gap-14">
+          {categories.map(({ name }) => {
+            const active = current === "home" && name === category
+            return (
+              <li className="flex" key={name}>
+                <button
+                  aria-pressed={active}
+                  className={`relative flex items-center px-1 text-body font-medium transition-colors lg:text-nav after:absolute after:inset-x-[-4px] after:bottom-0 after:h-0.5 after:rounded-full after:bg-accent after:transition-opacity after:content-[''] ${
+                    active ? "text-ink after:opacity-100" : "text-ink after:opacity-0 hover:text-accent"
+                  }`}
+                  onClick={() => {
+                    setCategory(name)
+                    // From another page, a category opens the home page with it selected.
+                    if (current !== "home") window.location.hash = ""
+                  }}
+                  type="button"
+                >
+                  {name}
+                </button>
+              </li>
+            )
+          })}
+        </ul>
+      </nav>
+      {/* RTL: last in the row = far left (bell), as in the reference. */}
+      <div className="ms-auto flex items-center gap-4 lg:gap-5">
+        {/* No accounts exist yet: shown like the bell, without pretending to sign anyone in. */}
+        <button
+          aria-label="אזור אישי"
+          className={`flex size-11 items-center justify-center rounded-full bg-header-control text-accent hover:bg-line ${pressable}`}
+          type="button"
+        >
+          <UserIcon size={24} />
+        </button>
+        <button
+          aria-label="התראות"
+          className={`flex size-10 items-center justify-center rounded-control text-ink hover:bg-header-control ${pressable}`}
+          type="button"
+        >
+          <BellIcon size={26} />
+        </button>
+      </div>
+    </div>
+  )
+}
+
 function AppHeader({
+  current,
   menuButtonRef,
   menuOpen,
   onOpenMenu,
 }: {
+  current: Page
   menuButtonRef: RefObject<HTMLButtonElement | null>
   menuOpen: boolean
   onOpenMenu: () => void
 }) {
   return (
-    <header className="sticky top-0 z-10 bg-header pt-[env(safe-area-inset-top)]">
-      {/* Equal 1fr side columns keep the logo centred on the viewport, not just between the buttons. */}
-      <div className="grid h-14 grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 px-4 lg:mx-auto lg:h-16 lg:max-w-6xl lg:px-8">
+    <header className="sticky top-0 z-10 bg-header pt-[env(safe-area-inset-top)] md:bg-page">
+      <DesktopHeader current={current} />
+      {/* Mobile (< md): compact bar. Equal 1fr side columns keep the logo centred on the viewport. */}
+      <div className="grid h-14 grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 px-4 md:hidden">
         <button
           aria-controls="site-drawer"
           aria-expanded={menuOpen}
@@ -90,9 +161,11 @@ function AppHeader({
 
 /** Story-style category circles. Tapping one selects it (single selection). There is no category data on events yet,
     so selection is visual only and does not filter the lists. */
-function CategoryStrip({ selected, onSelect }: { selected: string; onSelect: (name: string) => void }) {
+function CategoryStrip() {
+  const { category: selected, setCategory: onSelect } = useContext(CategoryContext)
   return (
-    <nav aria-label="קטגוריות">
+    // Mobile only: from md the categories live in the header nav.
+    <nav aria-label="קטגוריות" className="md:hidden">
       <ul className="flex snap-x gap-4 overflow-x-auto scroll-px-4 px-4 py-1 lg:justify-center lg:gap-10">
         {categories.map((category) => {
           const isSelected = category.name === selected
@@ -268,8 +341,8 @@ function FeaturedCarousel({ slides }: { slides: SiteEvent[] }) {
 const cardRail =
   "flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain scroll-px-4 px-4 pb-2 lg:grid lg:grid-cols-3 lg:gap-6 lg:overflow-visible lg:pb-0"
 
-/* Sticky header (56px; 64px on desktop) + 8px breathing room when jumping to a section via an anchor. */
-const anchorOffset = "scroll-mt-[calc(env(safe-area-inset-top)+64px)] lg:scroll-mt-[72px]"
+/* Sticky header (56px; 80px from md) + 8px breathing room when jumping to a section via an anchor. */
+const anchorOffset = "scroll-mt-[calc(env(safe-area-inset-top)+64px)] md:scroll-mt-[88px]"
 
 function UpcomingEvents() {
   return (
@@ -299,16 +372,35 @@ function FeaturedRetreats() {
   )
 }
 
+const footerLinks = [
+  { label: "מדריכים ומנחים", href: "#/hosts" },
+  { label: "מצטרפים למרחב", href: "#/join" },
+  { label: "אודות המרחב", href: "#/about" },
+  { label: "יצירת קשר", href: "#/contact" },
+]
+
 function SiteFooter() {
   const year = new Date().getFullYear()
   return (
     <footer className="rounded-t-feature bg-sand px-4 pt-8 pb-[calc(env(safe-area-inset-bottom)+24px)] lg:pt-12">
-      {/* Lines up with the page content (centred 1152px column, 32px inset). */}
-      <div className="lg:mx-auto lg:max-w-6xl lg:px-8">
+      {/* Lines up with the home content (centred 1280px column, 16px inset). */}
+      <div className="lg:mx-auto lg:max-w-7xl lg:px-4">
       <img alt="המרחב" className="h-10 w-auto" height={40} src={images.logo} width={121} />
       <p className="mt-4 max-w-[34ch] text-meta text-ink-muted">
         אירועי וולנס, סדנאות וריטריטים מכל הארץ, מרוכזים במקום אחד — כדי שיהיה קל למצוא את מה שמתאים לכם.
       </p>
+      {/* md+: no hamburger there, so the pages it leads to are linked here. */}
+      <nav aria-label="קישורים" className="mt-6 hidden md:block">
+        <ul className="flex flex-wrap gap-x-8 gap-y-2">
+          {footerLinks.map((l) => (
+            <li key={l.href}>
+              <a className="text-body font-medium text-ink transition-colors hover:text-accent" href={l.href}>
+                {l.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
       <p className="mt-6 border-t border-ink/10 pt-6 text-meta text-ink-muted">© {year} המרחב. כל הזכויות שמורות.</p>
       </div>
     </footer>
@@ -397,30 +489,24 @@ function useRoute() {
 }
 
 /** Shared page chrome: the site header (logo, menu, bell) and its side menu. */
-function SiteShell({
-  current,
-  children,
-}: {
-  current: "home" | "about" | "contact" | "listing" | "host" | "hosts" | "join"
-  children: ReactNode
-}) {
+function SiteShell({ current, children }: { current: Page; children: ReactNode }) {
   const [menuOpen, setMenuOpen] = useState(false)
   const menuButtonRef = useRef<HTMLButtonElement>(null)
   return (
-    <div className="min-h-full bg-canvas">
-      <AppHeader menuButtonRef={menuButtonRef} menuOpen={menuOpen} onOpenMenu={() => setMenuOpen(true)} />
+    <div className="min-h-full bg-canvas md:bg-page">
+      <AppHeader current={current} menuButtonRef={menuButtonRef} menuOpen={menuOpen} onOpenMenu={() => setMenuOpen(true)} />
       {children}
       <SideDrawer current={current} onClose={() => setMenuOpen(false)} open={menuOpen} returnFocusTo={menuButtonRef} />
     </div>
   )
 }
 
-function HomePage({ category, setCategory }: { category: string; setCategory: (next: string) => void }) {
+function HomePage() {
   return (
     <SiteShell current="home">
-      {/* Desktop (lg): the same sections in a centred 1152px column. */}
-      <main className="flex flex-col gap-8 pt-2 pb-8 lg:mx-auto lg:w-full lg:max-w-6xl lg:gap-12 lg:px-4 lg:pt-6 lg:pb-16">
-        <CategoryStrip onSelect={setCategory} selected={category} />
+      {/* Desktop (lg): the same sections in a centred 1280px column, the hero well below the header (reference). */}
+      <main className="flex flex-col gap-8 pt-2 pb-8 md:pt-8 lg:mx-auto lg:w-full lg:max-w-7xl lg:gap-12 lg:px-0 lg:pt-24 lg:pb-16">
+        <CategoryStrip />
         <FeaturedCarousel slides={featuredRetreats} />
         <UpcomingEvents />
         <RegionCarousel />
@@ -435,7 +521,9 @@ function App() {
   const { route, goBack } = useRoute()
   // Lives above the router so the chosen category survives a visit to an event page.
   const [category, setCategory] = useState<string>(categories[0].name)
+  const categoryValue = useMemo(() => ({ category, setCategory }), [category])
   return (
+    <CategoryContext.Provider value={categoryValue}>
     <FilterProvider>
       {route.name === "event" ? (
         <EventPage event={events[route.id]} key={route.id} onBack={goBack} />
@@ -484,9 +572,10 @@ function App() {
           <ContactPage />
         </SiteShell>
       ) : (
-        <HomePage category={category} setCategory={setCategory} />
+        <HomePage />
       )}
     </FilterProvider>
+    </CategoryContext.Provider>
   )
 }
 

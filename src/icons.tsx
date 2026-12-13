@@ -116,3 +116,10 @@ export const ImagePlusIcon = createIcon(
     <path d="m4.5 17 4.5-4.5 3 3 2-2 3.5 3.5M18 3v6M15 6h6" />
   </>,
 )
+
+export const UserIcon = createIcon(
+  <>
+    <circle cx="12" cy="8.5" r="3.5" />
+    <path d="M5.5 19.5a6.5 6.5 0 0 1 13 0" />
+  </>,
+)

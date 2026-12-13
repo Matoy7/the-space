@@ -11,6 +11,8 @@
 
   /* Colors: warm neutrals + terracotta accent */
   --color-canvas: #f4efeb;
+  /* Lighter cream page background of the desktop / tablet layout (md+). */
+  --color-page: #fdf7f3;
   --color-surface: #fbf9f6;
   --color-sand: #eae2d7;
   --color-line: #e3d9cc;
@@ -33,6 +35,9 @@
   --text-body--line-height: 24px;
   --text-title: 18px;
   --text-title--line-height: 24px;
+  /* Desktop header nav and featured-card details (reference). */
+  --text-nav: 20px;
+  --text-nav--line-height: 28px;
   --text-heading: 24px;
   --text-heading--line-height: 32px;
   --text-heading--letter-spacing: -0.3px;
