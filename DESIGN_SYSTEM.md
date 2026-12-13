@@ -106,7 +106,7 @@ Avatars and status dots are circles (`rounded-full`); everything else uses the t
 | Event card | `EventCard` (`EventCard.tsx`) | `featured` (hero) · `rail` (carousels) · `list` (grids) · `row` (host page); 3:2 photo, date/price row, title, location |
 | Region card | `RegionCarousel.tsx` | Same frame as the rail event card |
 | Carousel | `<Rail label>` + `railItem` (`Rail.tsx`) | Drag with momentum, touch, trackpad, keyboard; 44px arrows from md |
-| Header / nav | `App.tsx` | 96px desktop bar (`control`), 64px mobile bar + drawer; 2px accent underline on the active item |
+| Header / nav | `App.tsx`, `useSmartHeader.ts` | 96px desktop bar (`control`), 64px mobile bar + drawer; 2px accent underline on the active item; smart sticky: slides out (220ms ease-out) after 8px of scrolling down, back on 8px up, always shown near the top |
 | Footer | `SiteFooter` (`App.tsx`) | On every page; brand column + three link groups |
 | Sheets | `FilterSheet.tsx`, `LocationSheet.tsx` | `rounded-sheet` top, 640px max, 40% black scrim |
 

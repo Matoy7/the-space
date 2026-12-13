@@ -26,6 +26,7 @@ import {
   type SiteEvent,
 } from "./data"
 import { BellIcon, MenuIcon, UserIcon } from "./icons"
+import { smartHeaderClass, useSmartHeader } from "./useSmartHeader"
 import Rail, { railItem } from "./Rail"
 import { SectionHeader, iconButtonClass } from "./ui"
 
@@ -160,8 +161,14 @@ function AppHeader({
   menuOpen: boolean
   onOpenMenu: () => void
 }) {
+  const smart = useSmartHeader<HTMLElement>()
   return (
-    <header className="sticky top-0 z-40 bg-control pt-[env(safe-area-inset-top)]">
+    // Smart sticky header: slides away while scrolling down, back as soon as the page scrolls up (useSmartHeader).
+    <header
+      className={`${smartHeaderClass(smart.hidden)} bg-control pt-[env(safe-area-inset-top)]`}
+      onFocusCapture={smart.reveal}
+      ref={smart.ref}
+    >
       <DesktopHeader current={current} />
       {/* Mobile (< md): compact bar. Equal 1fr side columns keep the logo centred on the viewport. */}
       <div className="grid h-16 grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 px-4 md:hidden">
@@ -581,6 +588,20 @@ function useRoute() {
 }
 
 /** Shared page chrome: the site header (logo, menu, bell) and its side menu. */
+/** md+ header of the event page: the same DesktopHeader with the same smart sticky behaviour. */
+function EventSiteHeader() {
+  const smart = useSmartHeader<HTMLElement>()
+  return (
+    <header
+      className={`${smartHeaderClass(smart.hidden)} hidden bg-control md:block`}
+      onFocusCapture={smart.reveal}
+      ref={smart.ref}
+    >
+      <DesktopHeader current="event" />
+    </header>
+  )
+}
+
 function SiteShell({ current, children }: { current: Exclude<Page, "event">; children: ReactNode }) {
   const [menuOpen, setMenuOpen] = useState(false)
   const menuButtonRef = useRef<HTMLButtonElement>(null)
@@ -622,9 +643,7 @@ function App() {
         // The wrapper grows with the page (like SiteShell), so the sticky header stays pinned for the whole scroll.
         <div className="flex min-h-full flex-col">
           {/* md+: the same 96px site header as every other page (phones keep the event's full-bleed photo). */}
-          <header className="sticky top-0 z-40 hidden bg-control md:block">
-            <DesktopHeader current="event" />
-          </header>
+          <EventSiteHeader />
           <EventPage event={events[route.id]} key={route.id} onBack={goBack} />
           <SiteFooter barInset />
         </div>
