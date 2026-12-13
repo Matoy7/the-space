@@ -1,5 +1,5 @@
 import { useEffect, useId, useState, type FormEvent } from "react"
-import { pressable } from "./ui"
+import { buttonClass, fieldClass, fieldErrorClass, fieldLabelClass } from "./ui"
 
 /** Where contact messages go. The form has no server: it opens the visitor's email app pre-filled to this address. */
 export const CONTACT_EMAIL = "yotam.eliraz@gmail.com"
@@ -7,13 +7,13 @@ export const CONTACT_EMAIL = "yotam.eliraz@gmail.com"
 /** Closing section of the About page, linking to the contact page. */
 export function ContactCta() {
   return (
-    <section aria-labelledby="contact-cta-title" className="mt-12 border-t border-ink/10 pt-8 text-center">
+    <section aria-labelledby="contact-cta-title" className="mt-12 border-t border-line pt-8 text-center">
       <h2 className="text-heading font-bold text-ink" id="contact-cta-title">
         יש משהו שנרצה לשמוע מכם
       </h2>
-      <p className="mt-2 text-body text-ink/80">שאלה, רעיון לשיתוף פעולה או משהו שחשוב לכם לספר לנו? אנחנו כאן.</p>
+      <p className="mt-2 text-body text-ink-muted">שאלה, רעיון לשיתוף פעולה או משהו שחשוב לכם לספר לנו? אנחנו כאן.</p>
       <a
-        className={`mt-6 inline-flex h-12 items-center justify-center rounded-control bg-accent px-8 text-body font-semibold text-white active:bg-accent-pressed ${pressable}`}
+        className={buttonClass("primary", "md", "mt-6 px-8")}
         href="#/contact"
       >
         יצירת קשר
@@ -46,8 +46,8 @@ export function mailtoUrl(f: Fields): string {
 
 const contactPhoto = `${import.meta.env.BASE_URL}assets/hd/contact-hero.jpg`
 
-/* Layout follows the approved reference: photo with rounded corners, centred title + subtitle, placeholder-only
-   fields (labels kept for screen readers) and a full-width olive send button. */
+/* Photo with rounded corners, centred title + subtitle, fields with visible labels (the site's one form pattern, as
+   on the join page) and a full-width primary send button. */
 export default function ContactPage() {
   const id = useId()
   const [fields, setFields] = useState<Fields>({ name: "", phone: "", message: "" })
@@ -86,14 +86,12 @@ export default function ContactPage() {
     onChange: update(key),
     "aria-invalid": errors[key] ? true : undefined,
     "aria-describedby": errors[key] ? `${id}-${key}-error` : undefined,
-    className: `block w-full rounded-card border bg-surface px-4 text-body text-ink placeholder:text-ink-muted/80 ${
-      errors[key] ? "border-accent" : "border-line"
-    } ${extra}`,
+    className: fieldClass(Boolean(errors[key]), extra),
   })
 
   const error = (key: keyof Fields) =>
     errors[key] && (
-      <p className="mt-1 text-meta text-accent" id={`${id}-${key}-error`}>
+      <p className={fieldErrorClass} id={`${id}-${key}-error`}>
         {errors[key]}
       </p>
     )
@@ -112,22 +110,22 @@ export default function ContactPage() {
 
       <form className="mx-auto mt-6 flex max-w-reading flex-col gap-4 px-4" noValidate onSubmit={submit}>
         <div>
-          <label className="sr-only" htmlFor={`${id}-name`}>
+          <label className={fieldLabelClass} htmlFor={`${id}-name`}>
             שם מלא
           </label>
-          <input autoComplete="name" placeholder="שם מלא" type="text" {...control("name", "h-12")} />
+          <input autoComplete="name" placeholder="איך קוראים לך?" type="text" {...control("name", "h-12")} />
           {error("name")}
         </div>
         <div>
-          <label className="sr-only" htmlFor={`${id}-phone`}>
+          <label className={fieldLabelClass} htmlFor={`${id}-phone`}>
             נייד
           </label>
           {/* Phone inputs default to LTR in browsers; keep the Hebrew placeholder right-aligned like the other fields. */}
-          <input autoComplete="tel" dir="rtl" inputMode="tel" placeholder="נייד" type="tel" {...control("phone", "h-12")} />
+          <input autoComplete="tel" dir="rtl" inputMode="tel" placeholder="050-0000000" type="tel" {...control("phone", "h-12")} />
           {error("phone")}
         </div>
         <div>
-          <label className="sr-only" htmlFor={`${id}-message`}>
+          <label className={fieldLabelClass} htmlFor={`${id}-message`}>
             הודעה
           </label>
           <textarea placeholder="כתבו לנו כאן..." rows={3} {...control("message", "h-24 resize-y py-3")} />
@@ -135,7 +133,7 @@ export default function ContactPage() {
         </div>
 
         <button
-          className={`flex h-12 w-full items-center justify-center rounded-control bg-olive text-body font-semibold text-white active:bg-olive-pressed ${pressable}`}
+          className={buttonClass("primary", "md", "w-full")}
           type="submit"
         >
           שליחת הודעה
@@ -149,7 +147,7 @@ export default function ContactPage() {
 
       <p className="mt-6 px-4 text-center text-meta text-ink-muted">
         או כתבו לנו ישירות:{" "}
-        <a className="font-semibold text-accent underline-offset-4 active:underline" dir="ltr" href={`mailto:${CONTACT_EMAIL}`}>
+        <a className="font-semibold text-accent underline-offset-4 hover:underline active:underline" dir="ltr" href={`mailto:${CONTACT_EMAIL}`}>
           {CONTACT_EMAIL}
         </a>
       </p>

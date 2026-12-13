@@ -3,7 +3,7 @@ import EventCard from "./EventCard"
 import { eventsByHost, hostEventsHref, images, type Host } from "./data"
 import { byNextDate } from "./filters"
 import { CalendarIcon, GlobeIcon, InstagramIcon, MapPinIcon, WhatsAppIcon } from "./icons"
-import { Photo, SectionHeader, pressable } from "./ui"
+import { EmptyState, Photo, SectionHeader, buttonClass, iconButtonClass } from "./ui"
 
 /** Upcoming activities shown on the profile; the full list is one tap away. */
 const PREVIEW_COUNT = 3
@@ -70,7 +70,7 @@ export default function HostPage({ host }: { host: Host }) {
           ) : (
             <span
               aria-hidden="true"
-              className="-mt-14 flex size-28 items-center justify-center rounded-full border-4 border-surface bg-header-control text-display font-bold text-ink shadow-card"
+              className="-mt-14 flex size-28 items-center justify-center rounded-full border-4 border-surface bg-control text-display font-bold text-ink shadow-card"
             >
               {host.name.trim().charAt(0)}
             </span>
@@ -88,7 +88,7 @@ export default function HostPage({ host }: { host: Host }) {
         <div className="mt-6 flex items-center justify-between gap-4 px-4">
           {activities.length > 0 && (
             <a
-              className={`flex h-12 shrink-0 items-center gap-2 rounded-control bg-accent px-6 text-body font-semibold text-white shadow-card active:bg-accent-pressed ${pressable}`}
+              className={buttonClass("primary")}
               href={allHref}
             >
               <CalendarIcon />
@@ -101,7 +101,7 @@ export default function HostPage({ host }: { host: Host }) {
                 <li key={label}>
                   <a
                     aria-label={`${label}: ${host.name}`}
-                    className={`flex size-11 items-center justify-center rounded-full bg-header-control text-accent active:bg-line ${pressable}`}
+                    className={iconButtonClass("soft", "text-accent")}
                     href={href}
                     rel="noopener noreferrer"
                     target="_blank"
@@ -140,9 +140,9 @@ export default function HostPage({ host }: { host: Host }) {
               <h2 className="text-heading font-bold text-ink" id="host-upcoming">
                 אירועים קרובים
               </h2>
-              <p className="mt-4 rounded-card bg-canvas px-4 py-6 text-center text-meta text-ink-muted">
-                אין כרגע אירועים קרובים
-              </p>
+              <div className="mt-4">
+                <EmptyState text="אין כרגע אירועים קרובים" />
+              </div>
             </div>
           )}
         </section>

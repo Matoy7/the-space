@@ -4,7 +4,7 @@ import EventCard from "./EventCard"
 import { listings, type ListingId, type SiteEvent } from "./data"
 import { defaultFilters, useFiltered, useFilters } from "./filters"
 import { ChevronBackIcon, FilterIcon } from "./icons"
-import { pressable } from "./ui"
+import { EmptyState, buttonClass, iconButtonClass } from "./ui"
 
 /** Items rendered per step; "הצגת עוד" adds the next batch, so long collections never render all at once. */
 const PAGE_SIZE = 10
@@ -54,7 +54,7 @@ export function EventListPage({
       <div className="flex items-center gap-2">
         <button
           aria-label="חזרה"
-          className={`-ms-2 flex size-10 shrink-0 items-center justify-center rounded-control text-ink active:bg-sand ${pressable}`}
+          className={iconButtonClass("ghost", "-ms-2")}
           onClick={onBack}
           type="button"
         >
@@ -68,7 +68,7 @@ export function EventListPage({
             aria-expanded={sheetOpen}
             aria-haspopup="dialog"
             aria-label={active ? "סינון תוצאות (פעיל)" : "סינון תוצאות"}
-            className={`relative flex size-10 shrink-0 items-center justify-center rounded-control bg-header-control text-ink active:bg-line ${pressable}`}
+            className={iconButtonClass("soft", "relative")}
             onClick={() => setSheetOpen(true)}
             ref={filterButton}
             type="button"
@@ -77,7 +77,7 @@ export function EventListPage({
             {active && (
               <span
                 aria-hidden="true"
-                className="absolute end-2 top-2 size-2 rounded-full bg-accent ring-2 ring-header-control"
+                className="absolute end-2 top-2 size-2 rounded-full bg-accent ring-2 ring-control"
               />
             )}
           </button>
@@ -86,17 +86,17 @@ export function EventListPage({
       {filtered && <FilterSheet onClose={() => setSheetOpen(false)} open={sheetOpen} returnFocusTo={filterButton} />}
 
       {all.length === 0 ? (
-        <div className="mt-8 flex flex-col items-center gap-4 rounded-card bg-surface px-4 py-8 text-center">
-          <p className="text-body text-ink-muted">{active ? "אין תוצאות שמתאימות לבחירה" : emptyText}</p>
-          {active && (
-            <button
-              className={`h-10 rounded-control bg-header-control px-4 text-meta font-semibold text-ink active:bg-line ${pressable}`}
-              onClick={() => filters.setFilters(defaultFilters)}
-              type="button"
-            >
-              ניקוי הכל
-            </button>
-          )}
+        <div className="mt-6">
+          <EmptyState
+            action={
+              active && (
+                <button className={buttonClass("secondary", "sm")} onClick={() => filters.setFilters(defaultFilters)} type="button">
+                  ניקוי הכל
+                </button>
+              )
+            }
+            text={active ? "אין תוצאות שמתאימות לבחירה" : emptyText}
+          />
         </div>
       ) : (
         <>
@@ -109,7 +109,7 @@ export function EventListPage({
           </ul>
           {visible < all.length && (
             <button
-              className={`mx-auto mt-6 flex h-12 w-full max-w-sm items-center justify-center rounded-control bg-header-control text-body font-semibold text-ink active:bg-line ${pressable}`}
+              className={buttonClass("secondary", "md", "mx-auto mt-6 flex w-full max-w-sm")}
               onClick={() => setVisible((n) => n + PAGE_SIZE)}
               type="button"
             >

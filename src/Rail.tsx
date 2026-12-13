@@ -160,7 +160,7 @@ export default function Rail({
     else glideFrame.current = requestAnimationFrame(glide)
   }
 
-  const arrow = `absolute top-[calc(50%-4px)] z-10 hidden size-11 -translate-y-1/2 items-center justify-center rounded-full bg-ink text-white shadow-[0_4px_16px_-2px_rgba(34,30,27,0.35)] transition-[opacity,background-color,transform] duration-200 hover:bg-olive-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:pointer-events-none disabled:opacity-30 max-lg:disabled:invisible md:flex ${pressable}`
+  const arrow = `absolute top-[calc(50%-4px)] z-10 hidden size-11 -translate-y-1/2 items-center justify-center rounded-control bg-ink text-white shadow-raised transition-[opacity,background-color,transform] duration-200 hover:bg-primary-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:pointer-events-none disabled:opacity-30 max-lg:disabled:invisible md:flex ${pressable}`
   const scrollable = !(edges.start && edges.end)
 
   return (

@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef } from "react"
 import { CloseIcon } from "./icons"
 import Logo from "./Logo"
+import { iconButtonClass, tagClass } from "./ui"
 import { trapTab, useModal } from "./useModal"
 
 
@@ -17,7 +18,7 @@ const primaryNav: NavItem[] = [
 
 function ComingSoon() {
   return (
-    <span className="rounded-control bg-sand px-2 text-meta font-medium text-ink-muted">בקרוב</span>
+    <span className={`${tagClass} text-ink-muted`}>בקרוב</span>
   )
 }
 
@@ -93,7 +94,7 @@ export default function SideDrawer({
       {/* Backdrop: full viewport (header included); tap closes. Keyboard users close via X or Escape. */}
       <button
         aria-label="סגירת התפריט"
-        className={`absolute inset-0 size-full cursor-default bg-black/45 transition-opacity duration-300 ease-out motion-reduce:transition-none ${
+        className={`absolute inset-0 size-full cursor-default bg-black/40 transition-opacity duration-300 ease-out motion-reduce:transition-none ${
           open ? "opacity-100" : "opacity-0"
         }`}
         onClick={onClose}
@@ -117,7 +118,7 @@ export default function SideDrawer({
           </h2>
           <button
             aria-label="סגירה"
-            className="flex size-10 items-center justify-center rounded-control bg-header-control text-ink transition-[background-color,transform] duration-150 active:scale-[0.97] active:bg-line"
+            className={iconButtonClass("soft")}
             onClick={onClose}
             ref={closeRef}
             type="button"
@@ -132,14 +133,14 @@ export default function SideDrawer({
               <li key={item.label}>
                 {item.target ? (
                   <a
-                    className="flex h-14 items-center text-heading font-semibold text-ink transition-colors active:text-accent"
+                    className="flex h-14 items-center text-heading font-semibold text-ink transition-colors hover:text-accent active:text-accent"
                     href={item.target.startsWith("#/") ? item.target : `#${item.target}`}
                     onClick={(e) => navigate(e, item.target!)}
                   >
                     {item.label}
                   </a>
                 ) : (
-                  <span aria-disabled="true" className="flex h-14 items-center gap-2 text-heading font-semibold text-ink/40">
+                  <span aria-disabled="true" className="flex h-14 items-center gap-2 text-heading font-semibold text-ink-subtle">
                     {item.label}
                     <ComingSoon />
                   </span>
@@ -149,13 +150,13 @@ export default function SideDrawer({
           </ul>
         </nav>
 
-        <section aria-labelledby={`${titleId}-guides`} className="mx-6 mt-8 border-t border-ink/10 pt-8">
+        <section aria-labelledby={`${titleId}-guides`} className="mx-6 mt-8 border-t border-line pt-8">
           <h3 className="text-meta font-semibold text-ink-muted" id={`${titleId}-guides`}>
             למדריכים
           </h3>
           <a
             aria-current={current === "join" ? "page" : undefined}
-            className={`mt-2 flex h-12 items-center text-title font-semibold transition-colors active:text-accent ${
+            className={`mt-2 flex h-12 items-center text-title font-semibold transition-colors hover:text-accent active:text-accent ${
               current === "join" ? "text-accent" : "text-ink"
             }`}
             href="#/join"
@@ -164,13 +165,13 @@ export default function SideDrawer({
             מצטרפים למרחב
           </a>
           {/* No activity submission flow exists yet, so the action is shown but not interactive. */}
-          <p aria-disabled="true" className="flex items-center gap-2 text-title font-semibold text-ink/40">
+          <p aria-disabled="true" className="flex items-center gap-2 text-title font-semibold text-ink-subtle">
             פרסום פעילות חדשה
             <ComingSoon />
           </p>
         </section>
 
-        <nav aria-label="קישורים נוספים" className="mx-6 mt-8 border-t border-ink/10 pt-6">
+        <nav aria-label="קישורים נוספים" className="mx-6 mt-8 border-t border-line pt-6">
           <ul>
             {secondaryNav.map((item) => {
               const active = current === item.page
@@ -178,7 +179,7 @@ export default function SideDrawer({
                 <li key={item.href}>
                   <a
                     aria-current={active ? "page" : undefined}
-                    className={`flex h-12 items-center text-title font-semibold transition-colors active:text-accent ${
+                    className={`flex h-12 items-center text-title font-semibold transition-colors hover:text-accent active:text-accent ${
                       active ? "text-accent" : "text-ink"
                     }`}
                     href={item.href}

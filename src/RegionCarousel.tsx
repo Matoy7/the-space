@@ -2,7 +2,7 @@ import { regionHref } from "./data"
 import { discoveryRegions, regionEvents } from "./filters"
 import { ChevronForwardIcon, MapPinIcon } from "./icons"
 import Rail, { railItem } from "./Rail"
-import { Photo, pressable } from "./ui"
+import { Photo, cardClass, pressable } from "./ui"
 
 const countLabel = (n: number) => (n === 1 ? "פעילות אחת" : `${n} פעילויות`)
 
@@ -36,7 +36,7 @@ export default function RegionCarousel() {
                   icon row (32px), title, one meta line. */}
               <a
                 aria-label={`${r.label}: ${countLabel(r.count)}`}
-                className={`relative flex w-full flex-col overflow-hidden rounded-card border border-line/60 bg-surface shadow-card transition-shadow duration-200 hover:shadow-[0_8px_24px_-8px_rgba(45,38,30,0.18)] ${pressable}`}
+                className={`relative flex w-full flex-col ${cardClass} hover:shadow-raised ${pressable}`}
                 href={regionHref(r.id)}
               >
                 <span className="relative block aspect-[3/2] overflow-hidden bg-sand">
@@ -44,7 +44,7 @@ export default function RegionCarousel() {
                 </span>
                 <span className="flex min-h-card-body flex-col p-4">
                   <span className="flex h-8 items-center gap-2 text-meta font-medium text-ink">
-                    <MapPinIcon className="size-[18px] shrink-0 text-olive" size={18} />
+                    <MapPinIcon className="size-[18px] shrink-0 text-primary" size={18} />
                     {countLabel(r.count)}
                   </span>
                   <span className="mt-2 text-title font-bold text-ink">{r.label}</span>

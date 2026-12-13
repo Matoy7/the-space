@@ -1,4 +1,5 @@
 import { useEffect, useId, useLayoutEffect, useRef, useState, type RefObject } from "react"
+import { buttonClass } from "./ui"
 import { trapTab, useModal } from "./useModal"
 
 /* Wheel geometry (8-point grid): 48px rows, five visible, selection slot in the middle. */
@@ -162,7 +163,7 @@ export default function LocationSheet({
       <div
         aria-labelledby={titleId}
         aria-modal="true"
-        className={`absolute inset-x-0 bottom-0 mx-auto max-w-xl rounded-t-sheet bg-surface pb-[calc(env(safe-area-inset-bottom)+16px)] ${
+        className={`absolute inset-x-0 bottom-0 mx-auto max-w-reading rounded-t-sheet bg-surface pb-[calc(env(safe-area-inset-bottom)+16px)] ${
           dragging ? "" : "transition-transform duration-300 ease-out motion-reduce:transition-none"
         }`}
         id="location-sheet"
@@ -237,7 +238,7 @@ export default function LocationSheet({
 
         <div className="mx-6 mt-6">
           <button
-            className="flex h-12 w-full items-center justify-center rounded-control bg-accent text-body font-semibold text-white transition-[background-color,transform] duration-150 active:scale-[0.98] active:bg-accent-pressed"
+            className={buttonClass("primary", "md", "w-full")}
             onClick={confirm}
             type="button"
           >

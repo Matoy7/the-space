@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react"
 import { expertiseTags, hostExpertise, hostHref, hosts, type ExpertiseTag, type Host } from "./data"
 import { ChevronForwardIcon, SearchIcon } from "./icons"
-import { Photo, pressable } from "./ui"
+import { EmptyState, PageHero, Photo, buttonClass, cardClass, chipClass, fieldSurface, tagClass } from "./ui"
 
 const heroImage = `${import.meta.env.BASE_URL}assets/f1bd4.png`
 
@@ -26,7 +26,7 @@ function Portrait({ host }: { host: Host }) {
     <img alt="" className="size-full object-cover" src={host.photo} />
   ) : (
     // No portrait in the data: the instructor's initial, as on event pages and profiles.
-    <span aria-hidden="true" className="flex size-full items-center justify-center text-display font-bold text-ink/70">
+    <span aria-hidden="true" className="flex size-full items-center justify-center text-display font-bold text-ink-muted">
       {host.name.trim().charAt(0)}
     </span>
   )
@@ -36,14 +36,14 @@ function HostCard({ entry }: { entry: Entry }) {
   const { host, tags } = entry
   const href = hostHref(host.id)
   return (
-    <article className="flex gap-4 rounded-card border border-line/60 bg-surface p-4 shadow-card">
+    <article className={`${cardClass} flex gap-4 p-4`}>
       <div className="flex min-w-0 flex-1 flex-col">
         <h2 className="text-title font-bold text-ink">{host.name}</h2>
         {host.bio && <p className="mt-1 text-body text-ink-muted">{host.bio}</p>}
         {tags.length > 0 && (
           <ul aria-label="תחומי התמחות" className="mt-2 flex flex-wrap gap-2">
             {tags.map((t) => (
-              <li className="flex h-8 items-center rounded-control bg-header-control px-4 text-meta font-medium text-ink" key={t}>
+              <li className={tagClass} key={t}>
                 {t}
               </li>
             ))}
@@ -52,7 +52,7 @@ function HostCard({ entry }: { entry: Entry }) {
         {host.about && <p className="mt-2 line-clamp-2 text-meta text-ink">{host.about}</p>}
         <div className="mt-auto pt-4">
           <a
-            className="flex items-center gap-1 border-t border-line pt-4 text-meta font-semibold text-accent"
+            className="flex items-center gap-1 border-t border-line pt-4 text-meta font-semibold text-accent hover:underline"
             href={href}
           >
             {profileLabel(host)}
@@ -95,33 +95,28 @@ export default function HostsPage() {
     )
   }, [query, tag])
 
-  const chip = (selected: boolean) =>
-    `flex h-10 shrink-0 items-center rounded-control px-4 text-meta font-medium whitespace-nowrap transition-colors ${
-      selected ? "bg-olive text-white" : "bg-header-control text-ink active:bg-line"
-    }`
 
   return (
     <main className="pt-4 pb-12 md:pt-8 lg:mx-auto lg:w-full lg:max-w-page lg:pt-12 lg:pb-16">
-      <section className="relative mx-4 h-44 overflow-hidden rounded-card bg-sand shadow-card lg:h-64">
-        {/* Mirrored and widened from the right so the person sits at the left, clear of the text on the right. */}
-        <Photo
-          alt=""
-          className="absolute inset-y-0 right-0 h-full w-[135%] max-w-none -scale-x-100 object-cover object-[50%_22%]"
-          src={heroImage}
-        />
-        {/* RTL: text on the right, so the shade runs from the right edge. */}
-        <div className="absolute inset-0 bg-gradient-to-l from-black/60 via-black/30 to-transparent" />
-        <div className="relative flex h-full max-w-[68%] flex-col justify-center px-6 text-white">
-          <h1 className="text-display font-bold lg:text-display-lg">מדריכים ומנחים</h1>
-          <p className="mt-1 text-body text-white/90">הכירו אנשי מקצוע בתחומי הוולנס, ומצאו את האדם שמתאים לכם.</p>
-        </div>
-      </section>
+      <PageHero
+        photo={
+          // Mirrored and widened from the right so the person sits at the left, clear of the text on the right.
+          <Photo
+            alt=""
+            className="absolute inset-y-0 right-0 h-full w-[135%] max-w-none -scale-x-100 object-cover object-[50%_22%]"
+            src={heroImage}
+          />
+        }
+        subtitle="הכירו אנשי מקצוע בתחומי הוולנס, ומצאו את האדם שמתאים לכם."
+        title="מדריכים ומנחים"
+      />
 
       <div className="mx-4 mt-6 lg:max-w-reading">
-        <label className="flex h-12 items-center gap-2 rounded-control border border-line/60 bg-surface px-4 shadow-card focus-within:border-olive">
+        {/* Search field: the shared field style, with the icon inside. */}
+        <label className={`${fieldSurface} flex h-12 items-center gap-2 border-line focus-within:border-accent`}>
           <input
             aria-label="חיפוש מדריכים"
-            className="min-w-0 flex-1 bg-transparent text-body text-ink outline-none placeholder:text-ink-muted"
+            className="min-w-0 flex-1 bg-transparent text-body text-ink outline-none placeholder:text-ink-subtle"
             onChange={(e) => setQuery(e.target.value)}
             placeholder="שם מדריך או תחום התמחות"
             type="search"
@@ -137,11 +132,11 @@ export default function HostsPage() {
             תחום התמחות
           </p>
           <div aria-labelledby="expertise-label" className="mt-2 flex gap-2 overflow-x-auto overscroll-x-contain px-4 pb-2" role="radiogroup">
-            <button aria-checked={tag === null} className={chip(tag === null)} onClick={() => setTag(null)} role="radio" type="button">
+            <button aria-checked={tag === null} className={chipClass(tag === null)} onClick={() => setTag(null)} role="radio" type="button">
               כל התחומים
             </button>
             {availableTags.map((t) => (
-              <button aria-checked={tag === t} className={chip(tag === t)} key={t} onClick={() => setTag(t)} role="radio" type="button">
+              <button aria-checked={tag === t} className={chipClass(tag === t)} key={t} onClick={() => setTag(t)} role="radio" type="button">
                 {t}
               </button>
             ))}
@@ -162,18 +157,22 @@ export default function HostsPage() {
           ))}
         </ul>
       ) : (
-        <div className="mx-4 mt-4 flex flex-col items-center gap-4 rounded-card bg-surface px-4 py-8 text-center">
-          <p className="text-body text-ink-muted">לא נמצאו מדריכים שמתאימים לחיפוש</p>
-          <button
-            className={`h-10 rounded-control bg-header-control px-4 text-meta font-semibold text-ink active:bg-line ${pressable}`}
-            onClick={() => {
-              setQuery("")
-              setTag(null)
-            }}
-            type="button"
-          >
-            ניקוי החיפוש
-          </button>
+        <div className="mx-4 mt-4">
+          <EmptyState
+            action={
+              <button
+                className={buttonClass("secondary", "sm")}
+                onClick={() => {
+                  setQuery("")
+                  setTag(null)
+                }}
+                type="button"
+              >
+                ניקוי החיפוש
+              </button>
+            }
+            text="לא נמצאו מדריכים שמתאימים לחיפוש"
+          />
         </div>
       )}
     </main>

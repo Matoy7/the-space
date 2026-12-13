@@ -9,16 +9,12 @@ import {
   type Filters,
 } from "./filters"
 import { CloseIcon } from "./icons"
-import { pressable } from "./ui"
+import { buttonClass, chipClass, fieldClass, iconButtonClass } from "./ui"
 import { trapTab, useModal } from "./useModal"
 
 const DISMISS_DISTANCE = 96
 const DISMISS_VELOCITY = 0.5 // px per ms
 
-const chip = (selected: boolean) =>
-  `flex h-10 items-center rounded-control border px-4 text-meta font-medium whitespace-nowrap transition-colors ${
-    selected ? "border-olive bg-olive text-white" : "border-line bg-canvas text-ink active:bg-sand"
-  }`
 
 const isoToday = () => {
   const d = new Date()
@@ -126,7 +122,7 @@ export default function FilterSheet({
       <div
         aria-labelledby={`${id}-title`}
         aria-modal="true"
-        className={`absolute inset-x-0 bottom-0 mx-auto flex h-[75dvh] max-w-xl max-h-[calc(100dvh-env(safe-area-inset-top)-24px)] min-h-[min(480px,calc(100dvh-24px))] flex-col rounded-t-sheet bg-surface shadow-card ${
+        className={`absolute inset-x-0 bottom-0 mx-auto flex h-[75dvh] max-w-reading max-h-[calc(100dvh-env(safe-area-inset-top)-24px)] min-h-[min(480px,calc(100dvh-24px))] flex-col rounded-t-sheet bg-surface shadow-card ${
           dragging ? "" : "transition-transform duration-300 ease-out motion-reduce:transition-none"
         }`}
         id="filter-sheet"
@@ -148,7 +144,7 @@ export default function FilterSheet({
             </h2>
             <button
               aria-label="סגירה"
-              className={`-me-2 flex size-10 items-center justify-center rounded-control bg-header-control text-ink active:bg-line ${pressable}`}
+              className={iconButtonClass("soft", "-me-2")}
               onClick={onClose}
               ref={closeRef}
               type="button"
@@ -164,7 +160,7 @@ export default function FilterSheet({
               {regions.map((r) => (
                 <button
                   aria-checked={draft.region === r.id}
-                  className={chip(draft.region === r.id)}
+                  className={chipClass(draft.region === r.id)}
                   key={r.id}
                   onClick={() => update({ region: r.id })}
                   role="radio"
@@ -181,7 +177,7 @@ export default function FilterSheet({
               {dateOptions.map((o) => (
                 <button
                   aria-pressed={draft.date === o.id}
-                  className={chip(draft.date === o.id)}
+                  className={chipClass(draft.date === o.id)}
                   key={o.id}
                   // Tapping the selected option again clears the date restriction.
                   onClick={() => update({ date: draft.date === o.id ? null : o.id })}
@@ -193,20 +189,20 @@ export default function FilterSheet({
             </div>
             {draft.date === "custom" && (
               <div className="mt-4 grid grid-cols-2 gap-4">
-                <label className="flex flex-col gap-2 text-meta font-semibold text-ink-muted">
+                <label className="flex flex-col gap-2 text-meta font-semibold text-ink">
                   מתאריך
                   <input
-                    className="h-12 w-full min-w-0 rounded-card border border-line bg-canvas px-4 text-body text-ink"
+                    className={fieldClass()}
                     min={isoToday()}
                     onChange={(e) => update({ from: e.target.value })}
                     type="date"
                     value={draft.from}
                   />
                 </label>
-                <label className="flex flex-col gap-2 text-meta font-semibold text-ink-muted">
+                <label className="flex flex-col gap-2 text-meta font-semibold text-ink">
                   עד תאריך
                   <input
-                    className="h-12 w-full min-w-0 rounded-card border border-line bg-canvas px-4 text-body text-ink"
+                    className={fieldClass()}
                     min={draft.from || isoToday()}
                     onChange={(e) => update({ to: e.target.value })}
                     type="date"
@@ -229,7 +225,7 @@ export default function FilterSheet({
               />
               <span
                 aria-hidden="true"
-                className="relative h-7 w-12 shrink-0 rounded-full bg-line transition-colors peer-checked:bg-olive peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-olive after:absolute after:start-0.5 after:top-0.5 after:size-6 after:rounded-full after:bg-white after:shadow-sm after:transition-transform after:content-[''] peer-checked:after:-translate-x-5"
+                className="relative h-7 w-12 shrink-0 rounded-full bg-line transition-colors peer-checked:bg-primary peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent after:absolute after:start-0.5 after:top-0.5 after:size-6 after:rounded-full after:bg-white after:shadow-card after:transition-transform after:content-[''] peer-checked:after:-translate-x-5"
               />
             </label>
 
@@ -238,13 +234,13 @@ export default function FilterSheet({
                 <label className="text-body text-ink" htmlFor={`${id}-max`}>
                   מחיר מקסימלי
                 </label>
-                <output className="text-body font-bold text-olive-ink" htmlFor={`${id}-max`}>
+                <output className="text-body font-bold text-primary-ink" htmlFor={`${id}-max`}>
                   {priceLimited ? `עד ₪${draft.maxPrice.toLocaleString("en-US")}` : "ללא הגבלה"}
                 </output>
               </div>
               <input
                 aria-valuetext={priceLimited ? `עד ${draft.maxPrice} שקלים` : "ללא הגבלה"}
-                className="mt-4 h-8 w-full cursor-pointer accent-olive"
+                className="mt-4 h-8 w-full cursor-pointer accent-primary"
                 disabled={draft.freeOnly}
                 id={`${id}-max`}
                 max={PRICE_MAX}
@@ -264,14 +260,14 @@ export default function FilterSheet({
 
         <div className="flex shrink-0 items-center gap-4 border-t border-line px-6 pt-4 pb-[calc(env(safe-area-inset-bottom)+16px)]">
           <button
-            className="h-12 shrink-0 rounded-control px-2 text-body font-semibold text-ink underline-offset-4 active:text-accent"
+            className={buttonClass("secondary")}
             onClick={() => setDraft(defaultFilters)}
             type="button"
           >
             ניקוי הכל
           </button>
           <button
-            className={`flex h-12 flex-1 items-center justify-center rounded-control bg-accent text-body font-semibold text-white active:bg-accent-pressed ${pressable}`}
+            className={buttonClass("primary", "md", "flex-1")}
             onClick={apply}
             type="button"
           >

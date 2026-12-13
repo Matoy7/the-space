@@ -1,7 +1,7 @@
 import { badgeLabel, eventHref, priceLabel, type SiteEvent } from "./data"
 import { CalendarIcon, MapPinIcon } from "./icons"
 import type { CSSProperties } from "react"
-import { Photo } from "./ui"
+import { Photo, cardClass, cardHover } from "./ui"
 
 /* The one event card used everywhere (carousel, events, retreats, related events), following the approved reference:
    clean photo → [date · time | price] row → title → muted location. The whole card opens the event page,
@@ -12,7 +12,7 @@ type CardSize = "featured" | "rail" | "list" | "row"
 const sizes: Record<CardSize, { card: string; media: string; body: string; title: string; showTime: boolean }> = {
   // Compact hero: 300–360px tall by screen width below lg; 8:3 (≈2.67:1, at most 360px tall) on desktop.
   featured: {
-    card: "w-full lg:shadow-[0_2px_4px_rgba(45,38,30,0.04),0_16px_40px_-16px_rgba(45,38,30,0.2)]",
+    card: "w-full lg:shadow-raised",
     media: "h-[clamp(300px,85vw,360px)] lg:h-auto lg:max-h-[360px] lg:aspect-[8/3]",
     body: "p-4 lg:px-8 lg:py-4",
     title: "text-display lg:text-display-lg",
@@ -41,7 +41,7 @@ export function EventDate({
   if (!label) return null
   return (
     <span className={`flex min-w-0 items-center gap-2 font-medium whitespace-nowrap text-ink lg:gap-2 ${className}`}>
-      <CalendarIcon className="size-[18px] shrink-0 text-olive lg:size-5" size={18} />
+      <CalendarIcon className="size-[18px] shrink-0 text-primary lg:size-5" size={18} />
       <span>{label}</span>
     </span>
   )
@@ -54,7 +54,7 @@ export function PricePill({ event, large = false }: { event: SiteEvent; large?: 
   return (
     <span
       aria-label={`מחיר: ${label}`}
-      className={`flex h-8 shrink-0 items-center rounded-control bg-olive-soft px-4 text-title font-bold whitespace-nowrap text-olive-ink ${large ? "lg:h-10 lg:px-4 lg:text-title lg:font-semibold" : ""}`}
+      className={`flex h-8 shrink-0 items-center rounded-control bg-primary-soft px-4 text-title font-bold whitespace-nowrap text-primary-ink ${large ? "lg:h-10 lg:px-4 lg:text-title lg:font-semibold" : ""}`}
     >
       {label}
     </span>
@@ -72,7 +72,7 @@ export default function EventCard({ event, size }: { event: SiteEvent; size: Car
   )
   return (
     <article
-      className={`relative flex flex-col overflow-hidden rounded-card border border-line/60 bg-surface shadow-card transition-shadow duration-200 hover:shadow-[0_8px_24px_-8px_rgba(45,38,30,0.18)] ${s.card}`}
+      className={`relative flex flex-col ${cardClass} ${cardHover} ${s.card}`}
     >
       {/* overflow-hidden also stops the photo's own height from overriding the box's aspect ratio. */}
       <div className={`relative overflow-hidden bg-sand ${s.media}`}>

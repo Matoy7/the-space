@@ -4,18 +4,18 @@ import { badgeLabel, hostHref, listingHref, priceLabel, relatedEvents, sharePath
 import { formatEventDates } from "./dates"
 import { CalendarIcon, ChevronBackIcon, ChevronForwardIcon, MapPinIcon, ShareIcon, TagIcon } from "./icons"
 import EventCard from "./EventCard"
-import { Photo, RegisterButton, SectionHeader, pressable } from "./ui"
+import { Photo, RegisterButton, SectionHeader, iconButtonClass, textLinkClass } from "./ui"
 
 /* Composition follows the approved reference (390px): 183px of photo above a sheet with 24px rounded corners,
    ~58px detail rows with 40px icon circles, a small-card rail, and a fixed registration bar. The reference is laid
    out left-to-right; rows, section headers and the bar are mirrored here so Hebrew reads from the right. */
 
-const heroControl = `flex size-10 items-center justify-center rounded-control bg-white/90 text-ink shadow-sm backdrop-blur-sm active:bg-white ${pressable}`
+const heroControl = iconButtonClass("photo")
 
 function DetailRow({ icon, primary, secondary, action }: { icon: ReactNode; primary: string; secondary?: string; action?: ReactNode }) {
   return (
     <li className="flex min-h-[58px] items-center gap-4 py-2">
-      <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-header-control text-ink">{icon}</span>
+      <span className="flex size-10 shrink-0 items-center justify-center rounded-control bg-control text-ink">{icon}</span>
       <span className="flex min-w-0 flex-1 flex-col">
         <span className="text-title font-bold text-ink">{primary}</span>
         {secondary && <span className="text-meta text-ink-muted">{secondary}</span>}
@@ -42,7 +42,7 @@ function About({ text }: { text: string }) {
   }, [text, expanded])
 
   return (
-    <section className="border-t border-ink/10 py-6">
+    <section className="border-t border-line py-6">
       <h2 className="text-heading font-bold text-ink">על האירוע</h2>
       <p className={`mt-2 text-body text-ink ${expanded ? "" : "line-clamp-3"}`} id="event-about" ref={ref}>
         {text}
@@ -51,7 +51,7 @@ function About({ text }: { text: string }) {
         <button
           aria-controls="event-about"
           aria-expanded={expanded}
-          className="-ms-2 mt-1 inline-flex h-10 items-center gap-1 rounded-control px-2 text-meta font-semibold text-accent active:bg-sand"
+          className={`-ms-2 mt-1 ${textLinkClass}`}
           onClick={() => setExpanded((v) => !v)}
           type="button"
         >
@@ -65,7 +65,7 @@ function About({ text }: { text: string }) {
 
 function HostRow({ host }: { host: Host }) {
   return (
-    <section aria-label="מדריך האירוע" className="border-t border-ink/10 py-4">
+    <section aria-label="מדריך האירוע" className="border-t border-line py-4">
       {/* The whole row opens the instructor's profile. */}
       <a
         className="-mx-2 flex items-center gap-4 rounded-card p-2 transition-colors active:bg-sand"
@@ -76,7 +76,7 @@ function HostRow({ host }: { host: Host }) {
         ) : (
           <span
             aria-hidden="true"
-            className="flex size-14 shrink-0 items-center justify-center rounded-full bg-header-control text-heading font-bold text-ink"
+            className="flex size-14 shrink-0 items-center justify-center rounded-full bg-control text-heading font-bold text-ink"
           >
             {host.name.trim().charAt(0)}
           </span>
@@ -137,7 +137,7 @@ export default function EventPage({ event, onBack }: { event: SiteEvent; onBack:
   }
 
   return (
-    <div className="flow-root min-h-full bg-surface md:bg-page pb-[calc(env(safe-area-inset-bottom)+96px)]">
+    <div className="flow-root min-h-full bg-surface md:bg-page pb-12">
       {/* Desktop (lg): photo and panel fill the shared content column (index.css: max-w-content). */}
       <div className="relative h-[208px] overflow-hidden bg-hero lg:mx-auto lg:mt-12 lg:h-[360px] lg:max-w-content lg:rounded-card">
         <Photo alt="" className="size-full object-cover" src={event.image} />
@@ -157,12 +157,12 @@ export default function EventPage({ event, onBack }: { event: SiteEvent; onBack:
         <h1 className="text-center text-display font-bold text-ink lg:text-display-lg">{event.title}</h1>
         {event.subtitle && <p className="mt-1 text-center text-body text-ink-muted">{event.subtitle}</p>}
 
-        <ul className="mt-4 divide-y divide-ink/10">
+        <ul className="mt-4 divide-y divide-line">
           {longDate && <DetailRow icon={<CalendarIcon />} primary={longDate} secondary={event.time} />}
           <DetailRow
             action={
               <a
-                className="-me-2 inline-flex h-10 shrink-0 items-center gap-1 rounded-control px-2 text-meta font-semibold text-accent active:bg-sand"
+                className={`-me-2 ${textLinkClass}`}
                 href={mapsUrl}
                 rel="noopener noreferrer"
                 target="_blank"
@@ -183,7 +183,7 @@ export default function EventPage({ event, onBack }: { event: SiteEvent; onBack:
         {event.host && <HostRow host={event.host} />}
 
         {relatedItems.length > 0 && (
-        <section className="border-t border-ink/10 pt-6 pb-2">
+        <section className="border-t border-line pt-6 pb-2">
           <SectionHeader
             actionHref={listingHref("events")}
             actionLabel="צפייה בכל האירועים"
@@ -213,7 +213,7 @@ export default function EventPage({ event, onBack }: { event: SiteEvent; onBack:
         </p>
       )}
 
-      <div className="fixed inset-x-0 bottom-0 z-20 rounded-t-sheet bg-surface px-4 py-4 pb-[calc(env(safe-area-inset-bottom)+16px)] shadow-[0_-4px_16px_-4px_rgba(45,38,30,0.12)]">
+      <div className="fixed inset-x-0 bottom-0 z-20 rounded-t-sheet bg-surface px-4 py-4 pb-[calc(env(safe-area-inset-bottom)+16px)] shadow-bar">
         <div className="flex items-center justify-between gap-4 lg:mx-auto lg:max-w-content lg:px-4">
           {priceText ? (
             <div className="min-w-0">

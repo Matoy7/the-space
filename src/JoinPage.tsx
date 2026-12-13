@@ -2,7 +2,7 @@ import { useEffect, useId, useRef, useState, type FormEvent, type ReactNode } fr
 import { CONTACT_EMAIL, isIsraeliMobile } from "./ContactPage"
 import { expertiseTags, type ExpertiseTag } from "./data"
 import { ImagePlusIcon } from "./icons"
-import { Photo, pressable } from "./ui"
+import { PageHero, Photo, buttonClass, cardClass, chipClass, fieldClass, fieldErrorClass, fieldLabelClass } from "./ui"
 
 const photo = (file: string) => `${import.meta.env.BASE_URL}assets/${file}`
 
@@ -72,13 +72,13 @@ function Step({
   return (
     <section
       aria-labelledby={id}
-      className="flex overflow-hidden rounded-card border border-line/60 bg-surface shadow-card"
+      className={`${cardClass} flex`}
     >
       <div className="min-w-0 flex-1 p-4">
         <header className="flex items-start gap-4">
           <span
             aria-hidden="true"
-            className="flex size-10 shrink-0 items-center justify-center rounded-full bg-olive-soft text-title font-bold text-olive-ink"
+            className="flex size-10 shrink-0 items-center justify-center rounded-control bg-primary-soft text-title font-bold text-primary-ink"
           >
             {number}
           </span>
@@ -176,13 +176,11 @@ export default function JoinPage() {
     onChange: update(key),
     "aria-invalid": errors[key] ? true : undefined,
     "aria-describedby": errors[key] ? `${id}-${key}-error` : undefined,
-    className: `block w-full min-w-0 rounded-card border bg-canvas/60 px-4 text-body text-ink placeholder:text-ink-muted/80 ${
-      errors[key] ? "border-accent" : "border-line"
-    } ${extra}`,
+    className: fieldClass(Boolean(errors[key]), extra),
   })
 
   const label = (key: keyof Fields, text: string, required = false) => (
-    <label className="mb-2 block text-meta font-semibold text-ink" htmlFor={`${id}-${key}`}>
+    <label className={fieldLabelClass} htmlFor={`${id}-${key}`}>
       {text}
       {required && (
         <span aria-hidden="true" className="text-accent">
@@ -195,24 +193,18 @@ export default function JoinPage() {
 
   const error = (key: keyof Errors) =>
     errors[key] && (
-      <p className="mt-1 text-meta text-accent" id={`${id}-${key}-error`}>
+      <p className={fieldErrorClass} id={`${id}-${key}-error`}>
         {errors[key]}
       </p>
     )
 
   return (
     <main className="pt-4 pb-12 md:pt-8 lg:mx-auto lg:w-full lg:max-w-page lg:pt-12 lg:pb-16">
-      <section className="relative mx-4 h-44 overflow-hidden rounded-card bg-sand shadow-card lg:h-64">
-        <Photo alt="" className="absolute inset-0 size-full object-cover" src={photo("retreat-galilee.jpg")} />
-        {/* RTL: the text sits on the right, so the shade runs from the right edge. */}
-        <div className="absolute inset-0 bg-gradient-to-l from-black/65 via-black/30 to-transparent" />
-        <div className="relative flex h-full max-w-[68%] flex-col justify-center px-6 text-white">
-          <h1 className="text-display font-bold lg:text-display-lg">מצטרפים למרחב</h1>
-          <p className="mt-1 text-body text-white/90">
-            הציגו את העשייה שלכם והגיעו לאנשים שמחפשים את החוויה שאתם מציעים.
-          </p>
-        </div>
-      </section>
+      <PageHero
+        photo={<Photo alt="" className="absolute inset-0 size-full object-cover" src={photo("retreat-galilee.jpg")} />}
+        subtitle="הציגו את העשייה שלכם והגיעו לאנשים שמחפשים את החוויה שאתם מציעים."
+        title="מצטרפים למרחב"
+      />
 
       <form className="mx-4 mt-6 flex flex-col gap-4 lg:gap-6" noValidate onSubmit={submit}>
         <Step number={1} subtitle="פרטי הקשר הבסיסיים שלכם" title="נעים להכיר">
@@ -243,7 +235,7 @@ export default function JoinPage() {
           </div>
 
           <div>
-            <p className="mb-2 text-meta font-semibold text-ink" id={`${id}-tags`}>
+            <p className={fieldLabelClass} id={`${id}-tags`}>
               תחומי התמחות
             </p>
             <div aria-labelledby={`${id}-tags`} className="flex flex-wrap gap-2" role="group">
@@ -252,9 +244,7 @@ export default function JoinPage() {
                 return (
                   <button
                     aria-pressed={on}
-                    className={`flex h-10 items-center rounded-control border px-4 text-meta font-medium whitespace-nowrap transition-colors ${
-                      on ? "border-olive bg-olive text-white" : "border-line bg-canvas text-ink active:bg-sand"
-                    }`}
+                    className={chipClass(on)}
                     key={t}
                     onClick={() => toggleTag(t)}
                     type="button"
@@ -277,7 +267,7 @@ export default function JoinPage() {
           </div>
 
           <div>
-            <p className="mb-2 text-meta font-semibold text-ink" id={`${id}-photo-label`}>
+            <p className={fieldLabelClass} id={`${id}-photo-label`}>
               תמונת פרופיל
             </p>
             <input
@@ -291,17 +281,17 @@ export default function JoinPage() {
               type="file"
             />
             {photoUrl ? (
-              <div className="flex items-center gap-4 rounded-card border border-line bg-canvas/60 p-4">
+              <div className="flex items-center gap-4 rounded-card border border-line bg-subtle p-4">
                 <img alt="תצוגה מקדימה של תמונת הפרופיל" className="size-16 shrink-0 rounded-full object-cover" src={photoUrl} />
                 <div className="flex min-w-0 flex-1 flex-col gap-1">
                   <span className="truncate text-meta text-ink" dir="auto">
                     {photoFile?.name}
                   </span>
                   <div className="flex gap-4">
-                    <label className="cursor-pointer text-meta font-semibold text-accent" htmlFor={`${id}-photo`}>
+                    <label className="cursor-pointer text-meta font-semibold text-accent hover:underline" htmlFor={`${id}-photo`}>
                       החלפה
                     </label>
-                    <button className="text-meta font-semibold text-ink-muted" onClick={removePhoto} type="button">
+                    <button className="text-meta font-semibold text-ink-muted hover:text-ink" onClick={removePhoto} type="button">
                       הסרה
                     </button>
                   </div>
@@ -309,11 +299,11 @@ export default function JoinPage() {
               </div>
             ) : (
               <label
-                className="flex cursor-pointer flex-col items-center justify-center gap-1 rounded-card border border-dashed border-line bg-canvas/40 p-6 text-center active:bg-sand"
+                className="flex cursor-pointer flex-col items-center justify-center gap-1 rounded-card border border-dashed border-line bg-subtle p-6 text-center transition-colors hover:bg-control active:bg-sand"
                 htmlFor={`${id}-photo`}
               >
-                <ImagePlusIcon className="text-olive" size={32} />
-                <span className="mt-2 text-meta font-semibold text-olive-ink">העלאת תמונה</span>
+                <ImagePlusIcon className="text-primary" size={32} />
+                <span className="mt-2 text-meta font-semibold text-primary-ink">העלאת תמונה</span>
                 <span className="text-meta text-ink-muted">מומלץ לבחור תמונה ברורה שלכם</span>
               </label>
             )}
@@ -328,7 +318,7 @@ export default function JoinPage() {
             {error("links")}
           </div>
           <button
-            className={`flex h-12 w-full items-center justify-center rounded-control bg-olive text-body font-semibold text-white active:bg-olive-pressed ${pressable}`}
+            className={buttonClass("primary", "md", "w-full")}
             type="submit"
           >
             שליחת בקשת הצטרפות

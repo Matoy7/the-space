@@ -27,7 +27,7 @@ import {
 } from "./data"
 import { BellIcon, MenuIcon, UserIcon } from "./icons"
 import Rail, { railItem } from "./Rail"
-import { SectionHeader, pressable } from "./ui"
+import { SectionHeader, iconButtonClass } from "./ui"
 
 const featuredRetreats = byIds(featuredIds)
 const eventCards = byIds(upcomingIds)
@@ -61,8 +61,6 @@ const headerNav: HeaderNavItem[] = [
 
 /* ---------- Sections ---------- */
 
-/** Shared header control: 40px, fully rounded, warm-beige surface, 20px ink icon. */
-const headerControl = `flex h-10 items-center justify-center rounded-control bg-sand text-ink active:bg-line ${pressable}`
 
 /** The selected category (mobile circle strip, desktop header nav). Selection is visual only: events have no
     category data yet. */
@@ -134,14 +132,14 @@ function DesktopHeader({ current }: { current: Page }) {
         {/* No accounts exist yet: shown like the bell, without pretending to sign anyone in. */}
         <button
           aria-label="אזור אישי"
-          className={`flex size-11 items-center justify-center rounded-full bg-sand text-accent hover:bg-line ${pressable}`}
+          className={iconButtonClass("bar", "text-accent")}
           type="button"
         >
           <UserIcon size={24} />
         </button>
         <button
           aria-label="התראות"
-          className={`flex size-11 items-center justify-center rounded-full text-ink hover:bg-sand ${pressable}`}
+          className={iconButtonClass("ghost")}
           type="button"
         >
           <BellIcon size={26} />
@@ -163,7 +161,7 @@ function AppHeader({
   onOpenMenu: () => void
 }) {
   return (
-    <header className="sticky top-0 z-10 bg-header pt-[env(safe-area-inset-top)]">
+    <header className="sticky top-0 z-10 bg-control pt-[env(safe-area-inset-top)]">
       <DesktopHeader current={current} />
       {/* Mobile (< md): compact bar. Equal 1fr side columns keep the logo centred on the viewport. */}
       <div className="grid h-16 grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 px-4 md:hidden">
@@ -172,7 +170,7 @@ function AppHeader({
           aria-expanded={menuOpen}
           aria-haspopup="dialog"
           aria-label="פתח תפריט"
-          className={`${headerControl} w-10 justify-self-start`}
+          className={iconButtonClass("bar", "justify-self-start")}
           onClick={onOpenMenu}
           ref={menuButtonRef}
           type="button"
@@ -183,7 +181,7 @@ function AppHeader({
         <h1 className="justify-self-center">
           <Logo className="h-[58px]" />
         </h1>
-        <button aria-label="התראות" className={`${headerControl} w-10 justify-self-end`} type="button">
+        <button aria-label="התראות" className={iconButtonClass("bar", "justify-self-end")} type="button">
           <BellIcon />
         </button>
       </div>
@@ -437,13 +435,18 @@ const footerGroups: { title: string; links: FooterLink[] }[] = [
  * three link columns; md: brand above the three columns; phones: brand, then the groups two per row. Below a divider,
  * the copyright. Legal pages and social links appear here once they exist (none are configured yet).
  */
-function SiteFooter() {
+function SiteFooter({ barInset = false }: { barInset?: boolean }) {
   const year = new Date().getFullYear()
   const { setCategory } = useContext(CategoryContext)
   const linkClass =
     "flex min-h-10 items-center text-body text-footer-muted transition-colors duration-200 hover:text-footer-hover focus-visible:text-footer-hover focus-visible:outline-none"
   return (
-    <footer className="rounded-t-sheet bg-footer px-4 pt-12 pb-[calc(env(safe-area-inset-bottom)+24px)] text-footer-ink md:pt-16 lg:pb-8">
+    // barInset: the event page's fixed registration bar covers the last 96px, so the footer reaches past it.
+    <footer
+      className={`mt-auto rounded-t-sheet bg-footer px-4 pt-12 text-footer-ink md:pt-16 ${
+        barInset ? "pb-[calc(env(safe-area-inset-bottom)+120px)]" : "pb-[calc(env(safe-area-inset-bottom)+24px)] lg:pb-8"
+      }`}
+    >
       {/* Lines up with every page's content column (max-w-content, 960px). */}
       <div className="lg:mx-auto lg:max-w-content">
         <div className="flex flex-col gap-12 lg:flex-row lg:gap-0">
@@ -582,9 +585,11 @@ function SiteShell({ current, children }: { current: Exclude<Page, "event">; chi
   const [menuOpen, setMenuOpen] = useState(false)
   const menuButtonRef = useRef<HTMLButtonElement>(null)
   return (
-    <div className="min-h-full bg-canvas md:bg-page">
+    // Every page: header, the page, and the site footer pinned to the bottom of short pages.
+    <div className="flex min-h-full flex-col bg-page">
       <AppHeader current={current} menuButtonRef={menuButtonRef} menuOpen={menuOpen} onOpenMenu={() => setMenuOpen(true)} />
-      {children}
+      <div className="flex flex-1 flex-col">{children}</div>
+      <SiteFooter />
       <SideDrawer current={current} onClose={() => setMenuOpen(false)} open={menuOpen} returnFocusTo={menuButtonRef} />
     </div>
   )
@@ -601,7 +606,6 @@ function HomePage() {
         <RegionCarousel />
         <FeaturedRetreats />
       </main>
-      <SiteFooter />
     </SiteShell>
   )
 }
@@ -617,10 +621,11 @@ function App() {
       {route.name === "event" ? (
         <>
           {/* md+: the same 96px site header as every other page (phones keep the event's full-bleed photo). */}
-          <header className="sticky top-0 z-10 hidden bg-header md:block">
+          <header className="sticky top-0 z-10 hidden bg-control md:block">
             <DesktopHeader current="event" />
           </header>
           <EventPage event={events[route.id]} key={route.id} onBack={goBack} />
+          <SiteFooter barInset />
         </>
       ) : route.name === "join" ? (
         <SiteShell current="join">
