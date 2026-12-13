@@ -1,5 +1,6 @@
 import { badgeLabel, eventHref, priceLabel, type SiteEvent } from "./data"
 import { CalendarIcon, MapPinIcon } from "./icons"
+import type { CSSProperties } from "react"
 import { Photo } from "./ui"
 
 /* The one event card used everywhere (carousel, events, retreats, related events), following the approved reference:
@@ -9,10 +10,10 @@ import { Photo } from "./ui"
 type CardSize = "featured" | "rail" | "wide" | "compact" | "list" | "row"
 
 const sizes: Record<CardSize, { card: string; media: string; body: string; title: string; showTime: boolean }> = {
-  // Desktop: a wide 9:4 landscape photo — wide, yet tall enough to frame a seated subject without cutting it.
+  // Compact hero: 300–360px tall by screen width below lg; 8:3 (≈2.67:1, at most 480px tall) on desktop.
   featured: {
     card: "w-full lg:shadow-[0_2px_4px_rgba(45,38,30,0.04),0_16px_40px_-16px_rgba(45,38,30,0.2)]",
-    media: "aspect-[3/2] lg:aspect-[9/4]",
+    media: "h-[clamp(300px,85vw,360px)] lg:h-auto lg:max-h-[480px] lg:aspect-[8/3]",
     body: "p-5 lg:px-8 lg:py-4",
     title: "text-display lg:text-display-lg",
     showTime: true,
@@ -87,10 +88,18 @@ export default function EventCard({ event, size }: { event: SiteEvent; size: Car
       <div className={`relative overflow-hidden bg-sand ${s.media}`}>
         <Photo
           alt=""
-          // Featured on desktop: the 3:1 crop keeps the top of the photo (faces, sky), as in the reference.
-          className={`size-full object-cover ${size === "row" ? "absolute inset-0" : ""} ${featured ? "lg:object-[50%_30%]" : ""}`}
+          // Featured: each slide anchors its own crop (imageFocus), so faces and people stay in frame.
+          className={`size-full object-cover ${size === "row" ? "absolute inset-0" : ""} ${featured ? "object-(--focus-narrow) lg:object-(--focus-wide)" : ""}`}
           draggable={false}
           src={event.image}
+          style={
+            featured
+              ? ({
+                  "--focus-narrow": event.imageFocus?.narrow ?? "50% 50%",
+                  "--focus-wide": event.imageFocus?.wide ?? "50% 50%",
+                } as CSSProperties)
+              : undefined
+          }
         />
         {featured && (
           <div className="absolute inset-x-0 bottom-0 flex flex-col justify-end bg-gradient-to-t from-black/75 via-black/35 to-transparent px-5 pt-16 pb-4 text-white lg:from-black/50 lg:via-black/15 lg:px-10 lg:pt-32 lg:pb-8 lg:[text-shadow:0_1px_16px_rgba(0,0,0,0.25)]">

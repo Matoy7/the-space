@@ -55,6 +55,9 @@ export type Host = {
 }
 
 export type SiteEvent = {
+  /** Where to anchor the photo when the hero crops it (CSS object-position): `narrow` for the tall mobile frame,
+      `wide` for the 8:3 desktop frame. Keeps faces and the main subject in view. Defaults to centre. */
+  imageFocus?: { narrow?: string; wide?: string }
   id: string
   title: string
   /** Short descriptor shown under the title. */
@@ -89,6 +92,7 @@ export const events: Record<string, SiteEvent> = {
     area: "תל אביב",
     dates: { month: 4, from: 17 }, // was "17-17 באפריל"
     image: asset("f1bd4.png"),
+    imageFocus: { narrow: "64% 50%", wide: "50% 3%" },
   },
   "yoga-among-olives": {
     id: "yoga-among-olives",
@@ -97,6 +101,7 @@ export const events: Record<string, SiteEvent> = {
     area: "גליל מערבי",
     dates: { month: 5, from: 8, to: 10 },
     image: asset("retreat-galilee.jpg"),
+    imageFocus: { narrow: "34% 50%", wide: "50% 70%" },
   },
   "crater-sunrise": {
     id: "crater-sunrise",
@@ -105,6 +110,7 @@ export const events: Record<string, SiteEvent> = {
     area: "מצפה רמון",
     dates: { month: 5, from: 22, to: 24 },
     image: asset("retreat-ramon.jpg"),
+    imageFocus: { narrow: "40% 50%", wide: "50% 72%" },
   },
   "sound-meditation": {
     id: "sound-meditation",

@@ -224,7 +224,7 @@ function FeaturedSlide({
       aria-hidden={!active}
       aria-label={`${index + 1} מתוך ${total}`}
       aria-roledescription="שקופית"
-      className={`col-start-1 row-start-1 flex transition-opacity duration-500 ease-out motion-reduce:transition-none ${
+      className={`col-start-1 row-start-1 flex transition-opacity duration-[900ms] ease-in-out motion-reduce:transition-none ${
         active ? "z-[1] opacity-100" : "pointer-events-none opacity-0"
       }`}
       inert={!active}
