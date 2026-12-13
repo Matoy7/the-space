@@ -10,10 +10,10 @@ import { Photo } from "./ui"
 type CardSize = "featured" | "rail" | "wide" | "compact" | "list" | "row"
 
 const sizes: Record<CardSize, { card: string; media: string; body: string; title: string; showTime: boolean }> = {
-  // Compact hero: 300–360px tall by screen width below lg; 8:3 (≈2.67:1, at most 480px tall) on desktop.
+  // Compact hero: 300–360px tall by screen width below lg; 8:3 (≈2.67:1, at most 360px tall) on desktop.
   featured: {
     card: "w-full lg:shadow-[0_2px_4px_rgba(45,38,30,0.04),0_16px_40px_-16px_rgba(45,38,30,0.2)]",
-    media: "h-[clamp(300px,85vw,360px)] lg:h-auto lg:max-h-[480px] lg:aspect-[8/3]",
+    media: "h-[clamp(300px,85vw,360px)] lg:h-auto lg:max-h-[360px] lg:aspect-[8/3]",
     body: "p-5 lg:px-8 lg:py-4",
     title: "text-display lg:text-display-lg",
     showTime: true,

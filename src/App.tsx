@@ -283,7 +283,8 @@ function FeaturedCarousel({ slides }: { slides: SiteEvent[] }) {
     <section
       aria-label="ריטריטים מומלצים"
       aria-roledescription="קרוסלה"
-      className="flex flex-col gap-2 px-4"
+      // Desktop: 75% of the full-width card (content width minus the 16px gutters), centred.
+      className="flex flex-col gap-2 px-4 lg:mx-auto lg:w-[calc((100%-32px)*0.75)] lg:px-0"
       onBlur={(e) => {
         if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setFocused(false)
       }}
