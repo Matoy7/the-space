@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react"
 import { regionHref } from "./data"
 import { discoveryRegions, regionEvents } from "./filters"
-import { ChevronForwardIcon } from "./icons"
+import { ChevronForwardIcon, MapPinIcon } from "./icons"
 import { Photo, cardRail, pressable } from "./ui"
 
 const countLabel = (n: number) => (n === 1 ? "פעילות אחת" : `${n} פעילויות`)
@@ -15,8 +15,8 @@ const regionCards = discoveryRegions
   .filter((r) => r.count > 0)
 
 /**
- * "לגלות פעילויות לפי אזור": photo cards the exact size of the event cards, in the same rail / three-column grid as
- * the other home rows; each opens that region's vertical listing ("#/region/<id>"). The round button scrolls one card on.
+ * "לגלות פעילויות לפי אזור": cards built exactly like the event cards (3:2 photo on top, the same body below), in the
+ * same rail / three-column grid as the other home rows; each opens that region's vertical listing ("#/region/<id>"). The round button scrolls one card on.
  */
 export default function RegionCarousel() {
   const railRef = useRef<HTMLUListElement>(null)
@@ -46,9 +46,12 @@ export default function RegionCarousel() {
 
   return (
     <section aria-labelledby="regions-title" className="flex flex-col gap-4">
-      <h2 className="px-4 text-heading font-bold text-ink" id="regions-title">
-        לגלות פעילויות לפי אזור
-      </h2>
+      {/* h-10: the same header height as the other rows (their "הצג הכל" link is 40px tall). */}
+      <header className="flex h-10 items-center px-4">
+        <h2 className="text-heading font-bold text-ink" id="regions-title">
+          לגלות פעילויות לפי אזור
+        </h2>
+      </header>
       <div className="relative">
         <ul
           aria-labelledby="regions-title"
@@ -58,21 +61,26 @@ export default function RegionCarousel() {
         >
           {regionCards.map((r) => (
             <li className="flex shrink-0 snap-start lg:min-w-0" key={r.id}>
-              {/* Same frame as the rail event card: 256px wide (grid cell on desktop), a 3:2 photo area plus the
-                  card-body height; here the photo fills the whole card and the text sits in the body area. */}
+              {/* The rail event card's exact build: 256px wide (grid cell on desktop), 3:2 photo, the same body —
+                  icon row (32px), title, one meta line. */}
               <a
                 aria-label={`${r.label}: ${countLabel(r.count)}`}
-                className={`relative flex w-64 flex-col overflow-hidden rounded-card border border-line/60 bg-sand text-white shadow-card lg:w-full ${pressable}`}
+                className={`relative flex w-64 flex-col overflow-hidden rounded-card border border-line/60 bg-surface shadow-card transition-shadow duration-200 hover:shadow-[0_8px_24px_-8px_rgba(45,38,30,0.18)] lg:w-full ${pressable}`}
                 href={regionHref(r.id)}
               >
-                {r.image && (
-                  <Photo alt="" className="absolute inset-0 size-full object-cover" draggable={false} src={r.image} />
-                )}
-                <span className="absolute inset-x-0 bottom-0 h-3/4 bg-gradient-to-t from-black/70 via-black/30 to-transparent" />
-                <span aria-hidden="true" className="aspect-[3/2]" />
-                <span className="relative flex min-h-card-body flex-col justify-end p-4">
-                  <span className="text-title font-bold">{r.label}</span>
-                  <span className="mt-1 text-meta text-white/90">{countLabel(r.count)}</span>
+                <span className="relative block aspect-[3/2] overflow-hidden bg-sand">
+                  {r.image && <Photo alt="" className="size-full object-cover" draggable={false} src={r.image} />}
+                </span>
+                <span className="flex min-h-card-body flex-col p-4">
+                  <span className="flex h-8 items-center gap-2 text-meta font-medium text-ink">
+                    <MapPinIcon className="size-[18px] shrink-0 text-olive" size={18} />
+                    {countLabel(r.count)}
+                  </span>
+                  <span className="mt-2 text-title font-bold text-ink">{r.label}</span>
+                  <span className="mt-1 flex items-center gap-1 text-meta font-semibold text-accent">
+                    לכל הפעילויות באזור
+                    <ChevronForwardIcon size={16} />
+                  </span>
                 </span>
               </a>
             </li>
