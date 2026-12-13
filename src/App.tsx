@@ -47,6 +47,17 @@ const categories = [
   { name: "וולנס", image: images.wellness },
 ]
 
+/* Desktop header nav, in reading order: page links at both ends, four categories between them. */
+type HeaderNavItem = { label: string; href: string; page: Page } | { label: string; category: string }
+const headerNav: HeaderNavItem[] = [
+  { label: "עלינו", href: "#/about", page: "about" },
+  { label: "יוגה", category: "יוגה" },
+  { label: "מדיטציה", category: "מדיטציה" },
+  { label: "סדנאות", category: "סדנאות" },
+  { label: "ריטריטים", category: "ריטריטים" },
+  { label: "צרו קשר", href: "#/contact", page: "contact" },
+]
+
 /* ---------- Sections ---------- */
 
 /** Shared header control: 40px, fully rounded, warm-beige surface, 20px ink icon. */
@@ -61,8 +72,8 @@ const CategoryContext = createContext<{ category: string; setCategory: (name: st
 
 type Page = "home" | "about" | "contact" | "listing" | "host" | "hosts" | "join"
 
-/** Desktop / tablet header (md+): logo on the right, the categories as a horizontal nav, profile and bell on the
-    left; a thin brown underline marks the active category. No hamburger and no category circles here. */
+/** Desktop / tablet header (md+): logo on the right, the nav (about, four categories, contact), profile and bell on
+    the left; a thin brown underline marks the active item. No hamburger and no category circles here. */
 function DesktopHeader({ current }: { current: Page }) {
   const { category, setCategory } = useContext(CategoryContext)
   return (
@@ -74,26 +85,33 @@ function DesktopHeader({ current }: { current: Page }) {
           <Logo className="h-[84px]" />
         </a>
       </h1>
-      <nav aria-label="קטגוריות" className="ms-8 flex lg:ms-12 xl:ms-20">
+      <nav aria-label="ניווט ראשי" className="ms-8 flex lg:ms-12 xl:ms-20">
         <ul className="flex items-stretch gap-4 lg:gap-10 xl:gap-12">
-          {categories.map(({ name }) => {
-            const active = current === "home" && name === category
+          {headerNav.map((item) => {
+            const active = "page" in item ? current === item.page : current === "home" && item.category === category
+            const cls = `relative flex items-center px-1 text-body font-medium whitespace-nowrap transition-colors lg:text-nav after:absolute after:inset-x-[-4px] after:bottom-0 after:h-0.5 after:rounded-full after:bg-accent after:transition-opacity after:content-[''] ${
+              active ? "text-ink after:opacity-100" : "text-ink after:opacity-0 hover:text-accent"
+            }`
             return (
-              <li className="flex" key={name}>
-                <button
-                  aria-pressed={active}
-                  className={`relative flex items-center px-1 text-body font-medium transition-colors lg:text-nav after:absolute after:inset-x-[-4px] after:bottom-0 after:h-0.5 after:rounded-full after:bg-accent after:transition-opacity after:content-[''] ${
-                    active ? "text-ink after:opacity-100" : "text-ink after:opacity-0 hover:text-accent"
-                  }`}
-                  onClick={() => {
-                    setCategory(name)
-                    // From another page, a category opens the home page with it selected.
-                    if (current !== "home") window.location.hash = ""
-                  }}
-                  type="button"
-                >
-                  {name}
-                </button>
+              <li className="flex" key={item.label}>
+                {"page" in item ? (
+                  <a aria-current={active ? "page" : undefined} className={cls} href={item.href}>
+                    {item.label}
+                  </a>
+                ) : (
+                  <button
+                    aria-pressed={active}
+                    className={cls}
+                    onClick={() => {
+                      setCategory(item.category)
+                      // From another page, a category opens the home page with it selected.
+                      if (current !== "home") window.location.hash = ""
+                    }}
+                    type="button"
+                  >
+                    {item.label}
+                  </button>
+                )}
               </li>
             )
           })}
