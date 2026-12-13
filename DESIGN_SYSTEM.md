@@ -113,6 +113,11 @@ Avatars and status dots are circles (`rounded-full`); everything else uses the t
 States everywhere: hover (desktop) one step darker fill or `shadow-raised`; active = pressed fill + 0.97 scale;
 focus-visible = 2px accent ring (global); disabled = 50% opacity, no press.
 
+### Layering (z-index)
+
+Components keep their internal layers inside their own stacking context (`isolate`), so page content never rises
+above the chrome. Page scale: content 0 · event bottom bar 20 · toast 30 · sticky header 40 · drawer / sheets 50.
+
 ## 7. Images
 
 - Event cards 3:2; featured card 8:3 on desktop (300–360px tall on phones) with per-image focal points;

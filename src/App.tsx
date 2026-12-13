@@ -161,7 +161,7 @@ function AppHeader({
   onOpenMenu: () => void
 }) {
   return (
-    <header className="sticky top-0 z-10 bg-control pt-[env(safe-area-inset-top)]">
+    <header className="sticky top-0 z-40 bg-control pt-[env(safe-area-inset-top)]">
       <DesktopHeader current={current} />
       {/* Mobile (< md): compact bar. Equal 1fr side columns keep the logo centred on the viewport. */}
       <div className="grid h-16 grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 px-4 md:hidden">
@@ -619,14 +619,15 @@ function App() {
     <CategoryContext.Provider value={categoryValue}>
     <FilterProvider>
       {route.name === "event" ? (
-        <>
+        // The wrapper grows with the page (like SiteShell), so the sticky header stays pinned for the whole scroll.
+        <div className="flex min-h-full flex-col">
           {/* md+: the same 96px site header as every other page (phones keep the event's full-bleed photo). */}
-          <header className="sticky top-0 z-10 hidden bg-control md:block">
+          <header className="sticky top-0 z-40 hidden bg-control md:block">
             <DesktopHeader current="event" />
           </header>
           <EventPage event={events[route.id]} key={route.id} onBack={goBack} />
           <SiteFooter barInset />
-        </>
+        </div>
       ) : route.name === "join" ? (
         <SiteShell current="join">
           <JoinPage />

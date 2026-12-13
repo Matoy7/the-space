@@ -164,7 +164,8 @@ export default function Rail({
   const scrollable = !(edges.start && edges.end)
 
   return (
-    <div className="relative">
+    // isolate: the arrows' z-index stays inside the rail, so they can never paint over the sticky header.
+    <div className="relative isolate">
       <ul
         aria-label={label}
         className={`flex snap-x snap-mandatory gap-4 md:snap-none overflow-x-auto overscroll-x-contain scroll-px-4 px-4 pb-2 outline-none focus-visible:ring-2 focus-visible:ring-accent/40 lg:gap-6 [@media(pointer:fine)]:select-none ${dragging ? "cursor-grabbing snap-none *:pointer-events-none" : "[@media(pointer:fine)]:cursor-grab [@media(pointer:fine)]:[&_*]:cursor-grab"} ${className}`}
