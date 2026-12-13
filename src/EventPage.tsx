@@ -3,7 +3,7 @@ import { badgeLabel, hostHref, listingHref, priceLabel, relatedEvents, sharePath
 import { formatEventDates } from "./dates"
 import { CalendarIcon, ChevronBackIcon, ChevronForwardIcon, MapPinIcon, ShareIcon, TagIcon } from "./icons"
 import EventCard from "./EventCard"
-import { RegisterButton, SectionHeader, pressable } from "./ui"
+import { Photo, RegisterButton, SectionHeader, pressable } from "./ui"
 
 /* Composition follows the approved reference (390px): 183px of photo above a sheet with 24px rounded corners,
    ~58px detail rows with 40px icon circles, a small-card rail, and a fixed registration bar. The reference is laid
@@ -139,7 +139,7 @@ export default function EventPage({ event, onBack }: { event: SiteEvent; onBack:
     <div className="min-h-full bg-surface pb-[calc(env(safe-area-inset-bottom)+96px)]">
       {/* Desktop (lg): the page is a centred 768px column; the photo (≤512px source) stays sharp at that width. */}
       <div className="relative h-[207px] overflow-hidden bg-hero lg:mx-auto lg:mt-6 lg:h-[360px] lg:max-w-3xl lg:rounded-feature">
-        <img alt="" className="size-full object-cover" src={event.image} />
+        <Photo alt="" className="size-full object-cover" src={event.image} />
         <div className="absolute inset-x-4 top-[calc(env(safe-area-inset-top)+16px)] flex items-start justify-between">
           <button aria-label="חזרה" className={heroControl} onClick={onBack} type="button">
             <ChevronBackIcon />

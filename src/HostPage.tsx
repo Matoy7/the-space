@@ -3,7 +3,7 @@ import EventCard from "./EventCard"
 import { eventsByHost, hostEventsHref, images, type Host } from "./data"
 import { byNextDate } from "./filters"
 import { CalendarIcon, GlobeIcon, InstagramIcon, MapPinIcon, WhatsAppIcon } from "./icons"
-import { SectionHeader, pressable } from "./ui"
+import { Photo, SectionHeader, pressable } from "./ui"
 
 /** Upcoming activities shown on the profile; the full list is one tap away. */
 const PREVIEW_COUNT = 3
@@ -55,7 +55,7 @@ export default function HostPage({ host }: { host: Host }) {
     <main className="flex min-h-[calc(100dvh-56px-env(safe-area-inset-top))] flex-col lg:min-h-[calc(100dvh-64px)] lg:pt-6">
       {/* Desktop (lg): photo and panel share a centred 768px column. */}
       <div className="h-48 shrink-0 bg-sand lg:mx-auto lg:h-80 lg:w-full lg:max-w-3xl lg:overflow-hidden lg:rounded-feature">
-        <img alt="" className="size-full object-cover" src={cover} />
+        <Photo alt="" className="size-full object-cover" src={cover} />
       </div>
 
       {/* The panel rises over the photo's lower edge; the portrait sits across that edge. */}

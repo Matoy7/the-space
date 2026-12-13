@@ -1,5 +1,6 @@
 import { badgeLabel, eventHref, priceLabel, type SiteEvent } from "./data"
 import { CalendarIcon, MapPinIcon } from "./icons"
+import { Photo } from "./ui"
 
 /* The one event card used everywhere (carousel, events, retreats, related events), following the approved reference:
    clean photo → [date · time | price] row → title → muted location. The whole card opens the event page,
@@ -69,7 +70,7 @@ export default function EventCard({ event, size }: { event: SiteEvent; size: Car
     >
       {/* overflow-hidden also stops the photo's own height from overriding the box's aspect ratio. */}
       <div className={`relative overflow-hidden bg-sand ${s.media}`}>
-        <img
+        <Photo
           alt=""
           className={`size-full object-cover ${size === "row" ? "absolute inset-0" : ""}`}
           draggable={false}

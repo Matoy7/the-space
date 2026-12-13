@@ -2,7 +2,7 @@ import { useEffect, useId, useRef, useState, type FormEvent, type ReactNode } fr
 import { CONTACT_EMAIL, isIsraeliMobile } from "./ContactPage"
 import { expertiseTags, type ExpertiseTag } from "./data"
 import { ImagePlusIcon } from "./icons"
-import { pressable } from "./ui"
+import { Photo, pressable } from "./ui"
 
 const photo = (file: string) => `${import.meta.env.BASE_URL}assets/${file}`
 
@@ -203,7 +203,7 @@ export default function JoinPage() {
   return (
     <main className="pt-2 pb-12 lg:mx-auto lg:w-full lg:max-w-3xl lg:pt-6 lg:pb-16">
       <section className="relative mx-4 h-44 overflow-hidden rounded-feature bg-sand shadow-card lg:h-64">
-        <img alt="" className="absolute inset-0 size-full object-cover" src={photo("retreat-galilee.jpg")} />
+        <Photo alt="" className="absolute inset-0 size-full object-cover" src={photo("retreat-galilee.jpg")} />
         {/* RTL: the text sits on the right, so the shade runs from the right edge. */}
         <div className="absolute inset-0 bg-gradient-to-l from-black/65 via-black/30 to-transparent" />
         <div className="relative flex h-full max-w-[68%] flex-col justify-center px-5 text-white">

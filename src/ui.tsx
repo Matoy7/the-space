@@ -1,5 +1,18 @@
-import type { SiteEvent } from "./data"
+import type { ImgHTMLAttributes } from "react"
+import { largeImage, type SiteEvent } from "./data"
 import { ChevronForwardIcon } from "./icons"
+
+/** An <img> that switches to the photo's large version (when one exists) from 1024px; phones load the small file. */
+export function Photo({ src, alt = "", ...rest }: ImgHTMLAttributes<HTMLImageElement> & { src: string }) {
+  const large = largeImage(src)
+  return (
+    // display: contents keeps the <img> laid out exactly as if <picture> weren't there.
+    <picture className="contents">
+      {large && <source media="(min-width: 1024px)" srcSet={large} />}
+      <img alt={alt} src={src} {...rest} />
+    </picture>
+  )
+}
 
 export const pressable = "transition-[background-color,transform] duration-150 active:scale-[0.97]"
 

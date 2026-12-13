@@ -6,6 +6,20 @@ import { formatEventDates, type EventDates } from "./dates"
 const BASE = typeof import.meta.env === "object" ? import.meta.env.BASE_URL : "/"
 const asset = (file: string) => `${BASE}assets/${file}`
 
+/**
+ * Large versions of photos, served on desktop widths only (see Photo in ui.tsx); phones keep the small files.
+ * Two small files are byte-identical copies of the same photo, so both map to it.
+ */
+const largeBySmall: Record<string, string> = {
+  [asset("f1bd4.png")]: asset("large/sea-yoga.jpg"),
+  [asset("retreat-galilee.jpg")]: asset("large/galilee-yoga.jpg"),
+  [asset("54a2d.png")]: asset("large/galilee-yoga.jpg"),
+  [asset("retreat-ramon.jpg")]: asset("large/desert-meditation.jpg"),
+  [asset("2a252.png")]: asset("large/desert-meditation.jpg"),
+}
+
+export const largeImage = (src: string): string | undefined => largeBySmall[src]
+
 export const images = {
   logo: asset("77585.png"),
   wellness: asset("2af54.png"),

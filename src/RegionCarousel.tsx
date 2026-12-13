@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react"
 import { regionHref } from "./data"
 import { discoveryRegions, regionEvents } from "./filters"
 import { ChevronForwardIcon } from "./icons"
-import { pressable } from "./ui"
+import { Photo, pressable } from "./ui"
 
 const countLabel = (n: number) => (n === 1 ? "פעילות אחת" : `${n} פעילויות`)
 
@@ -64,7 +64,7 @@ export default function RegionCarousel() {
                 href={regionHref(r.id)}
               >
                 {r.image && (
-                  <img alt="" className="absolute inset-0 size-full object-cover" draggable={false} src={r.image} />
+                  <Photo alt="" className="absolute inset-0 size-full object-cover" draggable={false} src={r.image} />
                 )}
                 <span className="absolute inset-x-0 bottom-0 h-3/4 bg-gradient-to-t from-black/70 via-black/30 to-transparent" />
                 <span className="relative text-title leading-tight font-bold">{r.label}</span>

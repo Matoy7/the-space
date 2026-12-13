@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react"
 import { expertiseTags, hostExpertise, hostHref, hosts, type ExpertiseTag, type Host } from "./data"
 import { ChevronForwardIcon, SearchIcon } from "./icons"
-import { pressable } from "./ui"
+import { Photo, pressable } from "./ui"
 
 const heroImage = `${import.meta.env.BASE_URL}assets/f1bd4.png`
 
@@ -104,7 +104,7 @@ export default function HostsPage() {
     <main className="pt-2 pb-12 lg:mx-auto lg:w-full lg:max-w-6xl lg:px-4 lg:pt-6 lg:pb-16">
       <section className="relative mx-4 h-36 overflow-hidden rounded-feature bg-sand shadow-card lg:h-64">
         {/* Mirrored and widened from the right so the person sits at the left, clear of the text on the right. */}
-        <img
+        <Photo
           alt=""
           className="absolute inset-y-0 right-0 h-full w-[135%] max-w-none -scale-x-100 object-cover object-[50%_22%]"
           src={heroImage}
