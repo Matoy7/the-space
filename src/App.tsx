@@ -26,7 +26,7 @@ import {
   type SiteEvent,
 } from "./data"
 import { BellIcon, MenuIcon, UserIcon } from "./icons"
-import Rail from "./Rail"
+import Rail, { railItem } from "./Rail"
 import { SectionHeader, pressable } from "./ui"
 
 const featuredRetreats = byIds(featuredIds)
@@ -364,9 +364,9 @@ function UpcomingEvents() {
   return (
     <section className={`flex flex-col gap-4 ${anchorOffset}`} id="events">
       <SectionHeader actionHref={listingHref("events")} title="אירועים קרובים" />
-      <Rail bleed label="אירועים קרובים">
+      <Rail label="אירועים קרובים">
         {eventCards.map((event) => (
-          <li className="flex shrink-0 snap-start" key={event.id}>
+          <li className={railItem} key={event.id}>
             <EventCard event={event} size="rail" />
           </li>
         ))}
@@ -379,9 +379,9 @@ function FeaturedRetreats() {
   return (
     <section className={`flex flex-col gap-4 ${anchorOffset}`} id="retreats">
       <SectionHeader actionHref={listingHref("retreats")} title="ריטריטים נבחרים" />
-      <Rail bleed label="ריטריטים נבחרים">
+      <Rail label="ריטריטים נבחרים">
         {selectedRetreats.map((event) => (
-          <li className="flex shrink-0 snap-start" key={event.id}>
+          <li className={railItem} key={event.id}>
             <EventCard event={event} size="rail" />
           </li>
         ))}
@@ -522,9 +522,7 @@ function SiteShell({ current, children }: { current: Page; children: ReactNode }
 function HomePage() {
   return (
     <SiteShell current="home">
-      {/* Desktop: every row (hero, upcoming, regions, retreats) starts in the shared page column (index.css: max-w-page);
-          the card rails run on to the screen edges. @container: the screen-wide box the rails measure that from. */}
-      <div className="@container">
+      {/* Desktop: every row (hero, upcoming, regions, retreats) fills the shared page column (index.css: max-w-page). */}
       <main className="flex flex-col gap-8 pt-4 pb-12 md:pt-8 lg:mx-auto lg:w-full lg:max-w-page lg:gap-12 lg:pt-12 lg:pb-16">
         <CategoryStrip />
         <FeaturedCarousel slides={featuredRetreats} />
@@ -532,7 +530,6 @@ function HomePage() {
         <RegionCarousel />
         <FeaturedRetreats />
       </main>
-      </div>
       <SiteFooter />
     </SiteShell>
   )

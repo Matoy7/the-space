@@ -1,4 +1,4 @@
-import Rail from "./Rail"
+import Rail, { railItem } from "./Rail"
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react"
 import { badgeLabel, hostHref, listingHref, priceLabel, relatedEvents, sharePath, splitLocation, type Host, type SiteEvent } from "./data"
 import { formatEventDates } from "./dates"
@@ -194,7 +194,7 @@ export default function EventPage({ event, onBack }: { event: SiteEvent; onBack:
           <div className="-mx-4 mt-4 lg:-mx-8">
             <Rail className="lg:scroll-px-8 lg:px-8" label={related.sameArea ? `עוד ב${event.area}` : "אירועים נוספים"}>
               {relatedItems.map((item) => (
-                <li className="flex shrink-0 snap-start" key={item.id}>
+                <li className={railItem} key={item.id}>
                   <EventCard event={item} size="rail" />
                 </li>
               ))}

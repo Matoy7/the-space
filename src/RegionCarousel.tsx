@@ -1,7 +1,7 @@
 import { regionHref } from "./data"
 import { discoveryRegions, regionEvents } from "./filters"
 import { ChevronForwardIcon, MapPinIcon } from "./icons"
-import Rail from "./Rail"
+import Rail, { railItem } from "./Rail"
 import { Photo, pressable } from "./ui"
 
 const countLabel = (n: number) => (n === 1 ? "פעילות אחת" : `${n} פעילויות`)
@@ -29,14 +29,14 @@ export default function RegionCarousel() {
           פעילויות לפי אזור
         </h2>
       </header>
-      <Rail bleed label="פעילויות לפי אזור">
+      <Rail label="פעילויות לפי אזור">
           {regionCards.map((r) => (
-            <li className="flex shrink-0 snap-start" key={r.id}>
-              {/* The rail event card's exact build: 256px wide on every screen, 3:2 photo, the same body —
+            <li className={railItem} key={r.id}>
+              {/* The rail event card's exact build: the rail slot's width (railItem), 3:2 photo, the same body —
                   icon row (32px), title, one meta line. */}
               <a
                 aria-label={`${r.label}: ${countLabel(r.count)}`}
-                className={`relative flex w-64 flex-col overflow-hidden rounded-card border border-line/60 bg-surface shadow-card transition-shadow duration-200 hover:shadow-[0_8px_24px_-8px_rgba(45,38,30,0.18)] ${pressable}`}
+                className={`relative flex w-full flex-col overflow-hidden rounded-card border border-line/60 bg-surface shadow-card transition-shadow duration-200 hover:shadow-[0_8px_24px_-8px_rgba(45,38,30,0.18)] ${pressable}`}
                 href={regionHref(r.id)}
               >
                 <span className="relative block aspect-[3/2] overflow-hidden bg-sand">
