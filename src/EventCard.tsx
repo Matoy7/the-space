@@ -8,10 +8,11 @@ import { CalendarIcon, MapPinIcon } from "./icons"
 type CardSize = "featured" | "rail" | "wide" | "compact" | "list" | "row"
 
 const sizes: Record<CardSize, { card: string; media: string; body: string; title: string; showTime: boolean }> = {
-  featured: { card: "w-full", media: "aspect-[3/2]", body: "p-5", title: "text-display", showTime: true },
-  rail: { card: "w-60 shrink-0 snap-start", media: "aspect-[3/2]", body: "p-4", title: "text-title", showTime: true },
+  // Desktop: a wide, cinematic photo instead of 3:2, so the slide doesn't fill the whole screen.
+  featured: { card: "w-full", media: "aspect-[3/2] lg:aspect-[12/5]", body: "p-5 lg:px-8", title: "text-display lg:text-page-title", showTime: true },
+  rail: { card: "w-60 shrink-0 snap-start lg:w-auto", media: "aspect-[3/2]", body: "p-4", title: "text-title", showTime: true },
   wide: {
-    card: "w-[82vw] max-w-[340px] shrink-0 snap-start",
+    card: "w-[82vw] max-w-[340px] shrink-0 snap-start lg:w-full lg:max-w-none",
     media: "aspect-[3/2]",
     body: "p-4",
     title: "text-title",
@@ -20,7 +21,7 @@ const sizes: Record<CardSize, { card: string; media: string; body: string; title
   // Full-width card of the vertical listing pages.
   list: { card: "w-full", media: "aspect-[3/2]", body: "p-4", title: "text-title", showTime: true },
   // 160px cards: no time, so the date and price fit on one row.
-  compact: { card: "w-40 shrink-0 snap-start", media: "aspect-[3/2]", body: "p-3", title: "text-body", showTime: false },
+  compact: { card: "w-40 shrink-0 snap-start lg:w-auto", media: "aspect-[3/2]", body: "p-3", title: "text-body", showTime: false },
   // Horizontal full-width card (instructor profile): photo on the left, text on the right (row-reverse in RTL).
   row: { card: "w-full flex-row-reverse", media: "w-[44%] shrink-0 min-h-36", body: "p-4", title: "text-title", showTime: true },
 }
@@ -64,9 +65,10 @@ export default function EventCard({ event, size }: { event: SiteEvent; size: Car
   )
   return (
     <article
-      className={`relative flex flex-col overflow-hidden rounded-card border border-line/60 bg-surface shadow-card ${s.card}`}
+      className={`relative flex flex-col overflow-hidden rounded-card border border-line/60 bg-surface shadow-card transition-shadow duration-200 hover:shadow-[0_8px_24px_-8px_rgba(45,38,30,0.18)] ${s.card}`}
     >
-      <div className={`relative bg-sand ${s.media}`}>
+      {/* overflow-hidden also stops the photo's own height from overriding the box's aspect ratio. */}
+      <div className={`relative overflow-hidden bg-sand ${s.media}`}>
         <img
           alt=""
           className={`size-full object-cover ${size === "row" ? "absolute inset-0" : ""}`}

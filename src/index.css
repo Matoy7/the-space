@@ -116,28 +116,3 @@ button {
   scrollbar-width: none;
 }
 
-/* Mobile-only site: desktop viewports get a notice instead of the app. */
-#desktop-unsupported {
-  display: none;
-}
-
-@media (min-width: 768px) and (hover: hover) and (pointer: fine) {
-  #root {
-    display: none;
-  }
-
-  #desktop-unsupported {
-    display: flex;
-    height: 100%;
-    align-items: center;
-    justify-content: center;
-    padding: 24px;
-    box-sizing: border-box;
-    text-align: center;
-    font-family: var(--font-sans);
-    font-weight: 600;
-    font-size: 20px;
-    line-height: 28px;
-    color: var(--color-ink);
-  }
-}

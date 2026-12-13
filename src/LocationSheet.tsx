@@ -162,7 +162,7 @@ export default function LocationSheet({
       <div
         aria-labelledby={titleId}
         aria-modal="true"
-        className={`absolute inset-x-0 bottom-0 rounded-t-feature bg-surface pb-[calc(env(safe-area-inset-bottom)+16px)] ${
+        className={`absolute inset-x-0 bottom-0 mx-auto max-w-xl rounded-t-feature bg-surface pb-[calc(env(safe-area-inset-bottom)+16px)] ${
           dragging ? "" : "transition-transform duration-300 ease-out motion-reduce:transition-none"
         }`}
         id="location-sheet"

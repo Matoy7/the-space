@@ -52,13 +52,14 @@ export default function HostPage({ host }: { host: Host }) {
 
   return (
     // The panel fills the rest of the screen below the 56px header, so short profiles don't end in a band of canvas.
-    <main className="flex min-h-[calc(100dvh-56px-env(safe-area-inset-top))] flex-col">
-      <div className="h-48 shrink-0 bg-sand">
+    <main className="flex min-h-[calc(100dvh-56px-env(safe-area-inset-top))] flex-col lg:min-h-[calc(100dvh-64px)] lg:pt-6">
+      {/* Desktop (lg): photo and panel share a centred 768px column. */}
+      <div className="h-48 shrink-0 bg-sand lg:mx-auto lg:h-80 lg:w-full lg:max-w-3xl lg:overflow-hidden lg:rounded-feature">
         <img alt="" className="size-full object-cover" src={cover} />
       </div>
 
       {/* The panel rises over the photo's lower edge; the portrait sits across that edge. */}
-      <div className="relative -mt-6 flex-1 rounded-t-feature bg-surface pb-12">
+      <div className="relative -mt-6 flex-1 rounded-t-feature bg-surface pb-12 lg:mx-auto lg:w-full lg:max-w-3xl lg:px-4">
         <div className="flex flex-col items-center px-6 text-center">
           {host.photo ? (
             <img

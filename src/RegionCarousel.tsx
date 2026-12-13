@@ -45,22 +45,22 @@ export default function RegionCarousel() {
   if (regionCards.length === 0) return null
 
   return (
-    <section aria-labelledby="regions-title" className="mx-4 rounded-feature bg-sand/50 py-4">
-      <h2 className="px-4 text-title font-bold text-ink" id="regions-title">
+    <section aria-labelledby="regions-title" className="mx-4 rounded-feature bg-sand/50 py-4 lg:py-6">
+      <h2 className="px-4 text-title font-bold text-ink lg:px-6 lg:text-heading" id="regions-title">
         לגלות פעילויות לפי אזור
       </h2>
       <div className="relative mt-4">
         <ul
           aria-labelledby="regions-title"
-          className="flex snap-x snap-mandatory gap-3 overflow-x-auto overscroll-x-contain scroll-px-4 px-4"
+          className="flex snap-x snap-mandatory gap-3 overflow-x-auto overscroll-x-contain scroll-px-4 px-4 lg:gap-4 lg:overflow-visible lg:px-6"
           onScroll={update}
           ref={railRef}
         >
           {regionCards.map((r) => (
-            <li className="shrink-0 snap-start" key={r.id}>
+            <li className="shrink-0 snap-start lg:max-w-80 lg:flex-1" key={r.id}>
               <a
                 aria-label={`${r.label}: ${countLabel(r.count)}`}
-                className={`relative flex aspect-[184/194] w-36 flex-col justify-end overflow-hidden rounded-card bg-sand p-3 text-white ${pressable}`}
+                className={`relative flex aspect-[184/194] w-36 flex-col justify-end overflow-hidden rounded-card bg-sand p-3 text-white lg:aspect-[4/3] lg:w-full lg:p-4 ${pressable}`}
                 href={regionHref(r.id)}
               >
                 {r.image && (

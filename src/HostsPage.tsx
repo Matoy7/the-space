@@ -101,8 +101,8 @@ export default function HostsPage() {
     }`
 
   return (
-    <main className="pt-2 pb-12">
-      <section className="relative mx-4 h-36 overflow-hidden rounded-feature bg-sand shadow-card">
+    <main className="pt-2 pb-12 lg:mx-auto lg:w-full lg:max-w-6xl lg:px-4 lg:pt-6 lg:pb-16">
+      <section className="relative mx-4 h-36 overflow-hidden rounded-feature bg-sand shadow-card lg:h-64">
         {/* Mirrored and widened from the right so the person sits at the left, clear of the text on the right. */}
         <img
           alt=""
@@ -112,12 +112,12 @@ export default function HostsPage() {
         {/* RTL: text on the right, so the shade runs from the right edge. */}
         <div className="absolute inset-0 bg-gradient-to-l from-black/60 via-black/30 to-transparent" />
         <div className="relative flex h-full max-w-[68%] flex-col justify-center px-5 text-white">
-          <h1 className="text-display font-bold">מדריכים ומנחים</h1>
+          <h1 className="text-display font-bold lg:text-display-lg">מדריכים ומנחים</h1>
           <p className="mt-1 text-body text-white/90">הכירו אנשי מקצוע בתחומי הוולנס, ומצאו את האדם שמתאים לכם.</p>
         </div>
       </section>
 
-      <div className="mx-4 mt-4">
+      <div className="mx-4 mt-4 lg:mt-6 lg:max-w-xl">
         <label className="flex h-12 items-center gap-3 rounded-control border border-line/60 bg-surface px-4 shadow-card focus-within:border-olive">
           <input
             aria-label="חיפוש מדריכים"
@@ -154,7 +154,7 @@ export default function HostsPage() {
       </p>
 
       {results.length > 0 ? (
-        <ul className="mx-4 mt-3 flex flex-col gap-4">
+        <ul className="mx-4 mt-3 flex flex-col gap-4 lg:grid lg:grid-cols-2 lg:gap-6">
           {results.map((d) => (
             <li key={d.host.id}>
               <HostCard entry={d} />

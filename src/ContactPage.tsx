@@ -99,7 +99,7 @@ export default function ContactPage() {
     )
 
   return (
-    <main className="pt-2 pb-12">
+    <main className="pt-2 pb-12 lg:mx-auto lg:w-full lg:max-w-xl lg:pt-8 lg:pb-16">
       <div className="px-3">
         <img alt="" className="aspect-[450/252] w-full rounded-card object-cover" src={contactPhoto} />
       </div>

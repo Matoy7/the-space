@@ -15,7 +15,7 @@ export default function AboutPage() {
   }, [])
 
   return (
-    <main className="px-4 pt-6 pb-12 text-center">
+    <main className="px-4 pt-6 pb-12 text-center lg:mx-auto lg:w-full lg:max-w-xl lg:pt-10 lg:pb-16">
       <h1 className="text-page-title font-bold text-ink">אודות המרחב</h1>
       <p className="text-body text-ink/80">מקום אחד לכל מה שטוב לגוף, לנפש ולחיים מאוזנים יותר.</p>
 

@@ -126,7 +126,7 @@ export default function FilterSheet({
       <div
         aria-labelledby={`${id}-title`}
         aria-modal="true"
-        className={`absolute inset-x-0 bottom-0 flex h-[75dvh] max-h-[calc(100dvh-env(safe-area-inset-top)-24px)] min-h-[min(480px,calc(100dvh-24px))] flex-col rounded-t-feature bg-surface shadow-card ${
+        className={`absolute inset-x-0 bottom-0 mx-auto flex h-[75dvh] max-w-xl max-h-[calc(100dvh-env(safe-area-inset-top)-24px)] min-h-[min(480px,calc(100dvh-24px))] flex-col rounded-t-feature bg-surface shadow-card ${
           dragging ? "" : "transition-transform duration-300 ease-out motion-reduce:transition-none"
         }`}
         id="filter-sheet"

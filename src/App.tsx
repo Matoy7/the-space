@@ -63,7 +63,7 @@ function AppHeader({
   return (
     <header className="sticky top-0 z-10 bg-header pt-[env(safe-area-inset-top)]">
       {/* Equal 1fr side columns keep the logo centred on the viewport, not just between the buttons. */}
-      <div className="grid h-14 grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 px-4">
+      <div className="grid h-14 grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 px-4 lg:mx-auto lg:h-16 lg:max-w-6xl lg:px-8">
         <button
           aria-controls="site-drawer"
           aria-expanded={menuOpen}
@@ -93,19 +93,19 @@ function AppHeader({
 function CategoryStrip({ selected, onSelect }: { selected: string; onSelect: (name: string) => void }) {
   return (
     <nav aria-label="קטגוריות">
-      <ul className="flex snap-x gap-4 overflow-x-auto scroll-px-4 px-4 py-1">
+      <ul className="flex snap-x gap-4 overflow-x-auto scroll-px-4 px-4 py-1 lg:justify-center lg:gap-10">
         {categories.map((category) => {
           const isSelected = category.name === selected
           return (
             <li className="shrink-0 snap-start" key={category.name}>
               <button
                 aria-pressed={isSelected}
-                className="group flex w-16 flex-col items-center gap-2"
+                className="group flex w-16 flex-col items-center gap-2 lg:w-20"
                 onClick={() => onSelect(category.name)}
                 type="button"
               >
                 <span
-                  className={`flex size-16 items-center justify-center rounded-full border-2 p-0.5 transition-[border-color,transform] duration-200 group-active:scale-95 motion-reduce:transition-none ${
+                  className={`flex size-16 items-center justify-center rounded-full border-2 p-0.5 transition-[border-color,transform] duration-200 group-active:scale-95 motion-reduce:transition-none lg:size-20 ${
                     isSelected ? "border-accent" : "border-transparent"
                   }`}
                 >
@@ -263,11 +263,13 @@ function FeaturedCarousel({ slides }: { slides: SiteEvent[] }) {
   )
 }
 
-/* Horizontal card rail (events, retreats): native RTL scrolling with snap; the next card peeks in. */
-const cardRail = "flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain scroll-px-4 px-4 pb-2"
+/* Horizontal card rail (events, retreats): native RTL scrolling with snap; the next card peeks in.
+   Desktop (lg): the same cards in a three-column grid. */
+const cardRail =
+  "flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain scroll-px-4 px-4 pb-2 lg:grid lg:grid-cols-3 lg:gap-6 lg:overflow-visible lg:pb-0"
 
-/* Sticky header (56px) + 8px breathing room when jumping to a section via an anchor. */
-const anchorOffset = "scroll-mt-[calc(env(safe-area-inset-top)+64px)]"
+/* Sticky header (56px; 64px on desktop) + 8px breathing room when jumping to a section via an anchor. */
+const anchorOffset = "scroll-mt-[calc(env(safe-area-inset-top)+64px)] lg:scroll-mt-[72px]"
 
 function UpcomingEvents() {
   return (
@@ -300,12 +302,15 @@ function FeaturedRetreats() {
 function SiteFooter() {
   const year = new Date().getFullYear()
   return (
-    <footer className="rounded-t-feature bg-sand px-4 pt-8 pb-[calc(env(safe-area-inset-bottom)+24px)]">
+    <footer className="rounded-t-feature bg-sand px-4 pt-8 pb-[calc(env(safe-area-inset-bottom)+24px)] lg:pt-12">
+      {/* Lines up with the page content (centred 1152px column, 32px inset). */}
+      <div className="lg:mx-auto lg:max-w-6xl lg:px-8">
       <img alt="המרחב" className="h-10 w-auto" height={40} src={images.logo} width={121} />
       <p className="mt-4 max-w-[34ch] text-meta text-ink-muted">
         אירועי וולנס, סדנאות וריטריטים מכל הארץ, מרוכזים במקום אחד — כדי שיהיה קל למצוא את מה שמתאים לכם.
       </p>
       <p className="mt-6 border-t border-ink/10 pt-6 text-meta text-ink-muted">© {year} המרחב. כל הזכויות שמורות.</p>
+      </div>
     </footer>
   )
 }
@@ -413,7 +418,8 @@ function SiteShell({
 function HomePage({ category, setCategory }: { category: string; setCategory: (next: string) => void }) {
   return (
     <SiteShell current="home">
-      <main className="flex flex-col gap-8 pt-2 pb-8">
+      {/* Desktop (lg): the same sections in a centred 1152px column. */}
+      <main className="flex flex-col gap-8 pt-2 pb-8 lg:mx-auto lg:w-full lg:max-w-6xl lg:gap-12 lg:px-4 lg:pt-6 lg:pb-16">
         <CategoryStrip onSelect={setCategory} selected={category} />
         <FeaturedCarousel slides={featuredRetreats} />
         <UpcomingEvents />
