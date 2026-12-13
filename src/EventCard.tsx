@@ -9,8 +9,14 @@ import { Photo } from "./ui"
 type CardSize = "featured" | "rail" | "wide" | "compact" | "list" | "row"
 
 const sizes: Record<CardSize, { card: string; media: string; body: string; title: string; showTime: boolean }> = {
-  // Desktop: a wide 3:1 landscape photo (reference) instead of 3:2.
-  featured: { card: "w-full", media: "aspect-[3/2] lg:aspect-[3/1]", body: "p-5 lg:px-8", title: "text-display lg:text-display-lg", showTime: true },
+  // Desktop: a wide 9:4 landscape photo — wide, yet tall enough to frame a seated subject without cutting it.
+  featured: {
+    card: "w-full lg:shadow-[0_2px_4px_rgba(45,38,30,0.04),0_16px_40px_-16px_rgba(45,38,30,0.2)]",
+    media: "aspect-[3/2] lg:aspect-[9/4]",
+    body: "p-5 lg:px-8 lg:py-4",
+    title: "text-display lg:text-display-lg",
+    showTime: true,
+  },
   rail: { card: "w-60 shrink-0 snap-start lg:w-auto", media: "aspect-[3/2]", body: "p-4", title: "text-title", showTime: true },
   wide: {
     card: "w-[82vw] max-w-[340px] shrink-0 snap-start lg:w-full lg:max-w-none",
@@ -41,8 +47,8 @@ export function EventDate({
   const label = badgeLabel(event, showTime)
   if (!label) return null
   return (
-    <span className={`flex min-w-0 items-center gap-2 font-medium whitespace-nowrap text-ink ${className}`}>
-      <CalendarIcon className="size-[18px] text-olive lg:size-[1.2em]" size={18} />
+    <span className={`flex min-w-0 items-center gap-2 font-medium whitespace-nowrap text-ink lg:gap-2.5 ${className}`}>
+      <CalendarIcon className="size-[18px] shrink-0 text-olive lg:size-5" size={18} />
       <span>{label}</span>
     </span>
   )
@@ -57,7 +63,7 @@ export function PricePill({ event, compact = false, large = false }: { event: Si
       aria-label={`מחיר: ${label}`}
       className={`flex h-8 shrink-0 items-center rounded-xl bg-olive-soft font-bold whitespace-nowrap text-olive-ink ${
         compact ? "px-2 text-body" : "px-3 text-title"
-      } ${large ? "lg:h-11 lg:px-4 lg:text-nav" : ""}`}
+      } ${large ? "lg:h-10 lg:px-3.5 lg:text-title lg:font-semibold" : ""}`}
     >
       {label}
     </span>
@@ -82,14 +88,15 @@ export default function EventCard({ event, size }: { event: SiteEvent; size: Car
         <Photo
           alt=""
           // Featured on desktop: the 3:1 crop keeps the top of the photo (faces, sky), as in the reference.
-          className={`size-full object-cover ${size === "row" ? "absolute inset-0" : ""} ${featured ? "lg:object-top" : ""}`}
+          className={`size-full object-cover ${size === "row" ? "absolute inset-0" : ""} ${featured ? "lg:object-[50%_30%]" : ""}`}
           draggable={false}
           src={event.image}
         />
         {featured && (
-          <div className="absolute inset-x-0 bottom-0 flex flex-col justify-end bg-gradient-to-t from-black/75 via-black/35 to-transparent px-5 pt-16 pb-4 text-white lg:px-8 lg:pt-24 lg:pb-7">
+          <div className="absolute inset-x-0 bottom-0 flex flex-col justify-end bg-gradient-to-t from-black/75 via-black/35 to-transparent px-5 pt-16 pb-4 text-white lg:from-black/50 lg:via-black/15 lg:px-10 lg:pt-32 lg:pb-8 lg:[text-shadow:0_1px_16px_rgba(0,0,0,0.25)]">
+            {/* Desktop: a lighter, longer fade plus a soft text shadow keep the type legible without a heavy black band. */}
             <h3 className={`font-bold ${s.title}`}>{link}</h3>
-            <p className="mt-1 flex items-center gap-1 text-meta text-white/90 lg:mt-2 lg:gap-2 lg:text-nav">
+            <p className="mt-1 flex items-center gap-1 text-meta text-white/90 lg:mt-1.5 lg:gap-2 lg:text-title">
               <MapPinIcon className="size-4 lg:size-5" size={16} />
               {event.location}
             </p>
@@ -99,7 +106,7 @@ export default function EventCard({ event, size }: { event: SiteEvent; size: Car
       <div className={`flex flex-1 flex-col ${s.body}`}>
         {/* RTL: date on the right, price on the left. */}
         <div className={`flex flex-wrap items-center justify-between ${size === "compact" ? "gap-1" : "gap-2"}`}>
-          <EventDate className={featured ? "text-meta lg:text-nav" : "text-meta"} event={event} showTime={s.showTime} />
+          <EventDate className={featured ? "text-meta lg:text-title" : "text-meta"} event={event} showTime={s.showTime} />
           <PricePill compact={size === "compact" || size === "row"} event={event} large={featured} />
         </div>
         {!featured && (

@@ -113,7 +113,7 @@ export default function SideDrawer({
       >
         <div className="flex h-16 shrink-0 items-center justify-between ps-6 pe-4">
           <h2 className="m-0" id={titleId}>
-            <Logo className="h-12" />
+            <Logo className="h-[58px]" />
           </h2>
           <button
             aria-label="סגירה"

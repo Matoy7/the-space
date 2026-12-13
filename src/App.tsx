@@ -67,14 +67,15 @@ function DesktopHeader({ current }: { current: Page }) {
   const { category, setCategory } = useContext(CategoryContext)
   return (
     // The divider sits on this inset row (not the full-width header), so it stops short of the edges as in the reference.
-    <div className="mx-4 hidden h-20 items-stretch border-b border-line/70 px-4 md:flex lg:mx-6 lg:px-6 min-[1680px]:mx-auto min-[1680px]:max-w-[1632px]">
+    <div className="mx-4 hidden h-24 items-stretch border-b border-line/70 px-4 md:flex lg:mx-6 lg:px-6 min-[1680px]:mx-auto min-[1680px]:max-w-[1632px]">
       <h1 className="flex shrink-0 items-center">
         <a aria-label="המרחב — לעמוד הבית" className="flex items-center" href="#">
-          <Logo className="h-[68px]" />
+          {/* 84px: the round mark needs the room for its word to read comfortably. */}
+          <Logo className="h-[84px]" />
         </a>
       </h1>
-      <nav aria-label="קטגוריות" className="ms-8 flex lg:ms-10 xl:ms-20">
-        <ul className="flex items-stretch gap-5 lg:gap-9 xl:gap-14">
+      <nav aria-label="קטגוריות" className="ms-8 flex lg:ms-12 xl:ms-20">
+        <ul className="flex items-stretch gap-5 lg:gap-10 xl:gap-12">
           {categories.map(({ name }) => {
             const active = current === "home" && name === category
             return (
@@ -99,7 +100,7 @@ function DesktopHeader({ current }: { current: Page }) {
         </ul>
       </nav>
       {/* RTL: last in the row = far left (bell), as in the reference. */}
-      <div className="ms-auto flex items-center gap-4 lg:gap-5">
+      <div className="ms-auto flex items-center gap-3">
         {/* No accounts exist yet: shown like the bell, without pretending to sign anyone in. */}
         <button
           aria-label="אזור אישי"
@@ -110,7 +111,7 @@ function DesktopHeader({ current }: { current: Page }) {
         </button>
         <button
           aria-label="התראות"
-          className={`flex size-10 items-center justify-center rounded-control text-ink hover:bg-header-control ${pressable}`}
+          className={`flex size-11 items-center justify-center rounded-full text-ink hover:bg-header-control ${pressable}`}
           type="button"
         >
           <BellIcon size={26} />
@@ -135,7 +136,7 @@ function AppHeader({
     <header className="sticky top-0 z-10 bg-header pt-[env(safe-area-inset-top)] md:bg-page">
       <DesktopHeader current={current} />
       {/* Mobile (< md): compact bar. Equal 1fr side columns keep the logo centred on the viewport. */}
-      <div className="grid h-14 grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 px-4 md:hidden">
+      <div className="grid h-16 grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 px-4 md:hidden">
         <button
           aria-controls="site-drawer"
           aria-expanded={menuOpen}
@@ -150,7 +151,7 @@ function AppHeader({
         </button>
         {/* Same logo asset and size as the footer. */}
         <h1 className="justify-self-center">
-          <Logo className="h-12" />
+          <Logo className="h-[58px]" />
         </h1>
         <button aria-label="התראות" className={`${headerControl} w-10 justify-self-end`} type="button">
           <BellIcon />
@@ -342,8 +343,8 @@ function FeaturedCarousel({ slides }: { slides: SiteEvent[] }) {
 const cardRail =
   "flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain scroll-px-4 px-4 pb-2 lg:grid lg:grid-cols-3 lg:gap-6 lg:overflow-visible lg:pb-0"
 
-/* Sticky header (56px; 80px from md) + 8px breathing room when jumping to a section via an anchor. */
-const anchorOffset = "scroll-mt-[calc(env(safe-area-inset-top)+64px)] md:scroll-mt-[88px]"
+/* Sticky header (64px; 96px from md) + 8px breathing room when jumping to a section via an anchor. */
+const anchorOffset = "scroll-mt-[calc(env(safe-area-inset-top)+72px)] md:scroll-mt-[104px]"
 
 function UpcomingEvents() {
   return (
@@ -506,7 +507,7 @@ function HomePage() {
   return (
     <SiteShell current="home">
       {/* Desktop (lg): the same sections in a centred 1280px column, the hero well below the header (reference). */}
-      <main className="flex flex-col gap-8 pt-2 pb-8 md:pt-8 lg:mx-auto lg:w-full lg:max-w-7xl lg:gap-12 lg:px-0 lg:pt-24 lg:pb-16">
+      <main className="flex flex-col gap-8 pt-2 pb-8 md:pt-8 lg:mx-auto lg:w-full lg:max-w-7xl lg:gap-12 lg:px-4 lg:pt-18 lg:pb-16 min-[1344px]:px-0">
         <CategoryStrip />
         <FeaturedCarousel slides={featuredRetreats} />
         <UpcomingEvents />
