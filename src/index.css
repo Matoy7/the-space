@@ -82,6 +82,11 @@
   --shadow-card: 0 1px 2px rgba(45, 38, 30, 0.04), 0 4px 16px -4px rgba(45, 38, 30, 0.08);
 }
 
+/* Header nav: gap between the active label's line box and its 2px underline (≈20px under the letters). */
+:root {
+  --nav-underline-gap: 13px;
+}
+
 /* Assistant variable font (SIL OFL 1.1, see src/fonts/OFL.txt), self-hosted. */
 @font-face {
   font-family: "Assistant";

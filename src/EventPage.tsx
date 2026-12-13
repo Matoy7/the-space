@@ -137,7 +137,7 @@ export default function EventPage({ event, onBack }: { event: SiteEvent; onBack:
   }
 
   return (
-    <div className="min-h-full bg-surface pb-[calc(env(safe-area-inset-bottom)+96px)]">
+    <div className="flow-root min-h-full bg-surface md:bg-page pb-[calc(env(safe-area-inset-bottom)+96px)]">
       {/* Desktop (lg): photo and panel fill the shared content column (index.css: max-w-content). */}
       <div className="relative h-[208px] overflow-hidden bg-hero lg:mx-auto lg:mt-12 lg:h-[360px] lg:max-w-content lg:rounded-card">
         <Photo alt="" className="size-full object-cover" src={event.image} />

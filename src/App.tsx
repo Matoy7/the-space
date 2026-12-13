@@ -71,7 +71,7 @@ const CategoryContext = createContext<{ category: string; setCategory: (name: st
   setCategory: () => {},
 })
 
-type Page = "home" | "about" | "contact" | "listing" | "host" | "hosts" | "join"
+type Page = "home" | "about" | "contact" | "listing" | "host" | "hosts" | "join" | "event"
 
 /** Desktop / tablet header (md+): logo on the right, the nav (about, four categories, contact), profile and bell on
     the left; a thin brown underline marks the active item. No hamburger and no category circles here. */
@@ -90,14 +90,25 @@ function DesktopHeader({ current }: { current: Page }) {
         <ul className="flex items-stretch gap-4 lg:gap-10 xl:gap-12">
           {headerNav.map((item) => {
             const active = "page" in item ? current === item.page : current === "home" && item.category === category
-            const cls = `relative flex items-center px-1 text-body font-medium whitespace-nowrap transition-colors lg:text-nav after:absolute after:inset-x-[-4px] after:bottom-0 after:h-0.5 after:rounded-full after:bg-accent after:transition-opacity after:content-[''] ${
-              active ? "text-ink after:opacity-100" : "text-ink after:opacity-0 hover:text-accent"
+            // The underline hangs off the label itself (not the 96px row): exactly the text's width, 2px, about 20px
+            // under the letters, absolutely placed so selecting an item never moves anything.
+            const cls = `flex items-center px-1 text-body font-medium whitespace-nowrap text-ink transition-colors lg:text-nav ${
+              active ? "" : "hover:text-accent"
             }`
+            const label = (text: string) => (
+              <span
+                className={`relative after:absolute after:inset-x-0 after:top-[calc(100%+var(--nav-underline-gap))] after:h-0.5 after:rounded-full after:bg-accent after:transition-[opacity,scale] after:duration-300 after:ease-out after:content-[''] motion-reduce:after:transition-none ${
+                  active ? "after:scale-x-100 after:opacity-100" : "after:scale-x-50 after:opacity-0"
+                }`}
+              >
+                {text}
+              </span>
+            )
             return (
               <li className="flex" key={item.label}>
                 {"page" in item ? (
                   <a aria-current={active ? "page" : undefined} className={cls} href={item.href}>
-                    {item.label}
+                    {label(item.label)}
                   </a>
                 ) : (
                   <button
@@ -110,7 +121,7 @@ function DesktopHeader({ current }: { current: Page }) {
                     }}
                     type="button"
                   >
-                    {item.label}
+                    {label(item.label)}
                   </button>
                 )}
               </li>
@@ -507,7 +518,7 @@ function useRoute() {
 }
 
 /** Shared page chrome: the site header (logo, menu, bell) and its side menu. */
-function SiteShell({ current, children }: { current: Page; children: ReactNode }) {
+function SiteShell({ current, children }: { current: Exclude<Page, "event">; children: ReactNode }) {
   const [menuOpen, setMenuOpen] = useState(false)
   const menuButtonRef = useRef<HTMLButtonElement>(null)
   return (
@@ -544,7 +555,13 @@ function App() {
     <CategoryContext.Provider value={categoryValue}>
     <FilterProvider>
       {route.name === "event" ? (
-        <EventPage event={events[route.id]} key={route.id} onBack={goBack} />
+        <>
+          {/* md+: the same 96px site header as every other page (phones keep the event's full-bleed photo). */}
+          <header className="sticky top-0 z-10 hidden bg-page md:block">
+            <DesktopHeader current="event" />
+          </header>
+          <EventPage event={events[route.id]} key={route.id} onBack={goBack} />
+        </>
       ) : route.name === "join" ? (
         <SiteShell current="join">
           <JoinPage />
