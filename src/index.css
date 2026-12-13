@@ -69,6 +69,10 @@
   --radius-card: 16px;
   --radius-sheet: 24px;
 
+  /* Card body (16 + 32px date/price row + 8 + 24px title + 4 + 22px location + 16): shared by the event card
+     and the photo-only region card, so both cards are exactly the same size. */
+  --spacing-card-body: 122px;
+
   /* Layout columns */
   --container-page: 992px;
   --container-content: 960px;

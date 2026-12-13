@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react"
 import { regionHref } from "./data"
 import { discoveryRegions, regionEvents } from "./filters"
 import { ChevronForwardIcon } from "./icons"
-import { Photo, pressable } from "./ui"
+import { Photo, cardRail, pressable } from "./ui"
 
 const countLabel = (n: number) => (n === 1 ? "פעילות אחת" : `${n} פעילויות`)
 
@@ -15,8 +15,8 @@ const regionCards = discoveryRegions
   .filter((r) => r.count > 0)
 
 /**
- * "לגלות פעילויות לפי אזור": compact photo cards in a horizontal rail (the next card peeks in); each opens that
- * region's vertical listing ("#/region/<id>"). The round button scrolls one card on.
+ * "לגלות פעילויות לפי אזור": photo cards the exact size of the event cards, in the same rail / three-column grid as
+ * the other home rows; each opens that region's vertical listing ("#/region/<id>"). The round button scrolls one card on.
  */
 export default function RegionCarousel() {
   const railRef = useRef<HTMLUListElement>(null)
@@ -39,37 +39,41 @@ export default function RegionCarousel() {
     const card = el?.querySelector("li")
     if (!el || !card) return
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    el.scrollBy({ left: -(card.getBoundingClientRect().width + 12), behavior: reduce ? "auto" : "smooth" })
+    el.scrollBy({ left: -(card.getBoundingClientRect().width + 16), behavior: reduce ? "auto" : "smooth" })
   }
 
   if (regionCards.length === 0) return null
 
   return (
-    <section aria-labelledby="regions-title" className="mx-4 rounded-card bg-sand/50 py-6">
-      <h2 className="px-4 text-heading font-bold text-ink lg:px-6" id="regions-title">
+    <section aria-labelledby="regions-title" className="flex flex-col gap-4">
+      <h2 className="px-4 text-heading font-bold text-ink" id="regions-title">
         לגלות פעילויות לפי אזור
       </h2>
-      <div className="relative mt-4">
+      <div className="relative">
         <ul
           aria-labelledby="regions-title"
-          className="flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain scroll-px-4 px-4 lg:gap-6 lg:overflow-visible lg:px-6"
+          className={cardRail}
           onScroll={update}
           ref={railRef}
         >
           {regionCards.map((r) => (
-            <li className="shrink-0 snap-start lg:min-w-0 lg:flex-1" key={r.id}>
-              {/* Desktop: the cards share the row equally, filling the panel. */}
+            <li className="flex shrink-0 snap-start lg:min-w-0" key={r.id}>
+              {/* Same frame as the rail event card: 256px wide (grid cell on desktop), a 3:2 photo area plus the
+                  card-body height; here the photo fills the whole card and the text sits in the body area. */}
               <a
                 aria-label={`${r.label}: ${countLabel(r.count)}`}
-                className={`relative flex aspect-[184/194] w-36 flex-col justify-end overflow-hidden rounded-card bg-sand p-4 text-white lg:aspect-[4/3] lg:w-full ${pressable}`}
+                className={`relative flex w-64 flex-col overflow-hidden rounded-card border border-line/60 bg-sand text-white shadow-card lg:w-full ${pressable}`}
                 href={regionHref(r.id)}
               >
                 {r.image && (
                   <Photo alt="" className="absolute inset-0 size-full object-cover" draggable={false} src={r.image} />
                 )}
                 <span className="absolute inset-x-0 bottom-0 h-3/4 bg-gradient-to-t from-black/70 via-black/30 to-transparent" />
-                <span className="relative text-title leading-tight font-bold">{r.label}</span>
-                <span className="relative mt-1 text-meta text-white/90">{countLabel(r.count)}</span>
+                <span aria-hidden="true" className="aspect-[3/2]" />
+                <span className="relative flex min-h-card-body flex-col justify-end p-4">
+                  <span className="text-title font-bold">{r.label}</span>
+                  <span className="mt-1 text-meta text-white/90">{countLabel(r.count)}</span>
+                </span>
               </a>
             </li>
           ))}

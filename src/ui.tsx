@@ -14,6 +14,11 @@ export function Photo({ src, alt = "", ...rest }: ImgHTMLAttributes<HTMLImageEle
   )
 }
 
+/* Horizontal card rail (events, retreats, regions): native RTL scrolling with snap; the next card peeks in.
+   Desktop (lg): the same cards in a three-column grid. */
+export const cardRail =
+  "flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain scroll-px-4 px-4 pb-2 lg:grid lg:grid-cols-3 lg:gap-6 lg:overflow-visible lg:pb-0"
+
 export const pressable = "transition-[background-color,transform] duration-150 active:scale-[0.97]"
 
 /** Section title with a trailing "show all" link to the section's full listing. */

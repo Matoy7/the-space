@@ -102,7 +102,7 @@ export default function EventCard({ event, size }: { event: SiteEvent; size: Car
           </div>
         )}
       </div>
-      <div className={`flex flex-1 flex-col ${s.body}`}>
+      <div className={`flex flex-1 flex-col ${featured ? "" : "min-h-card-body"} ${s.body}`}>
         {/* RTL: date on the right, price on the left. */}
         <div className="flex flex-wrap items-center justify-between gap-2">
           <EventDate className={featured ? "text-meta lg:text-title" : "text-meta"} event={event} showTime={s.showTime} />

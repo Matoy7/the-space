@@ -26,7 +26,7 @@ import {
   type SiteEvent,
 } from "./data"
 import { BellIcon, MenuIcon, UserIcon } from "./icons"
-import { SectionHeader, pressable } from "./ui"
+import { SectionHeader, cardRail, pressable } from "./ui"
 
 const featuredRetreats = byIds(featuredIds)
 const eventCards = byIds(upcomingIds)
@@ -337,11 +337,6 @@ function FeaturedCarousel({ slides }: { slides: SiteEvent[] }) {
     </section>
   )
 }
-
-/* Horizontal card rail (events, retreats): native RTL scrolling with snap; the next card peeks in.
-   Desktop (lg): the same cards in a three-column grid. */
-const cardRail =
-  "flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain scroll-px-4 px-4 pb-2 lg:grid lg:grid-cols-3 lg:gap-6 lg:overflow-visible lg:pb-0"
 
 /* Sticky header (64px; 96px from md) + 8px breathing room when jumping to a section via an anchor. */
 const anchorOffset = "scroll-mt-[calc(env(safe-area-inset-top)+72px)] md:scroll-mt-[104px]"
