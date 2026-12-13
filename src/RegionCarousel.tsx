@@ -57,7 +57,8 @@ export default function RegionCarousel() {
           ref={railRef}
         >
           {regionCards.map((r) => (
-            <li className="shrink-0 snap-start lg:max-w-80 lg:flex-1" key={r.id}>
+            <li className="shrink-0 snap-start lg:min-w-0 lg:flex-1" key={r.id}>
+              {/* Desktop: the cards share the row equally, filling the panel. */}
               <a
                 aria-label={`${r.label}: ${countLabel(r.count)}`}
                 className={`relative flex aspect-[184/194] w-36 flex-col justify-end overflow-hidden rounded-card bg-sand p-3 text-white lg:aspect-[4/3] lg:w-full lg:p-4 ${pressable}`}

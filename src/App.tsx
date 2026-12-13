@@ -283,8 +283,7 @@ function FeaturedCarousel({ slides }: { slides: SiteEvent[] }) {
     <section
       aria-label="ריטריטים מומלצים"
       aria-roledescription="קרוסלה"
-      // Desktop: 75% of the full-width card (content width minus the 16px gutters), centred.
-      className="flex flex-col gap-2 px-4 lg:mx-auto lg:w-[calc((100%-32px)*0.75)] lg:px-0"
+      className="flex flex-col gap-2 px-4"
       onBlur={(e) => {
         if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setFocused(false)
       }}
@@ -386,8 +385,8 @@ function SiteFooter() {
   const year = new Date().getFullYear()
   return (
     <footer className="rounded-t-feature bg-sand px-4 pt-8 pb-[calc(env(safe-area-inset-bottom)+24px)] lg:pt-12">
-      {/* Lines up with the home content (centred 1280px column, 16px inset). */}
-      <div className="lg:mx-auto lg:max-w-7xl lg:px-4">
+      {/* Lines up with the home content (the shared 960px column). */}
+      <div className="lg:mx-auto lg:max-w-[992px] lg:px-4">
       <Logo className="h-20" />
       <p className="mt-4 max-w-[34ch] text-meta text-ink-muted">
         אירועי וולנס, סדנאות וריטריטים מכל הארץ, מרוכזים במקום אחד — כדי שיהיה קל למצוא את מה שמתאים לכם.
@@ -507,8 +506,9 @@ function SiteShell({ current, children }: { current: Page; children: ReactNode }
 function HomePage() {
   return (
     <SiteShell current="home">
-      {/* Desktop (lg): the same sections in a centred 1280px column, the hero well below the header (reference). */}
-      <main className="flex flex-col gap-8 pt-2 pb-8 md:pt-8 lg:mx-auto lg:w-full lg:max-w-7xl lg:gap-12 lg:px-4 lg:pt-18 lg:pb-16 min-[84rem]:px-0">
+      {/* Desktop: every row (hero, upcoming, regions, retreats) fills one shared 960px column — 992px minus the
+          sections' 16px gutters — so their edges line up. */}
+      <main className="flex flex-col gap-8 pt-2 pb-8 md:pt-8 lg:mx-auto lg:w-full lg:max-w-[992px] lg:gap-12 lg:pt-18 lg:pb-16">
         <CategoryStrip />
         <FeaturedCarousel slides={featuredRetreats} />
         <UpcomingEvents />
