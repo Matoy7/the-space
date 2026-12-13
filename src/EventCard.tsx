@@ -18,8 +18,8 @@ const sizes: Record<CardSize, { card: string; media: string; body: string; title
     title: "text-display lg:text-display-lg",
     showTime: true,
   },
-  // The one event card of every horizontal rail (home rails, related events): 256px wide on phones, a grid cell on desktop.
-  rail: { card: "w-64 shrink-0 snap-start lg:w-full", media: "aspect-[3/2]", body: "p-4", title: "text-title", showTime: true },
+  // The one event card of every horizontal rail (home rails, related events): 256px wide on every screen.
+  rail: { card: "w-64 shrink-0", media: "aspect-[3/2]", body: "p-4", title: "text-title", showTime: true },
   // Full-width card of the vertical listing pages.
   list: { card: "w-full", media: "aspect-[3/2]", body: "p-4", title: "text-title", showTime: true },
   // Horizontal full-width card (instructor profile): photo on the left, text on the right (row-reverse in RTL).

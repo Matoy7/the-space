@@ -22,6 +22,13 @@ const areaRegion: Record<string, RegionId> = {
   "גליל עליון": "north",
   "מצפה רמון": "south",
   "מדבר יהודה": "south",
+  // Areas of the demo events (data.ts, DEMO EVENTS).
+  "הרצליה": "sharon",
+  "כנרת": "north",
+  "כרמל": "north",
+  "ירושלים": "jerusalem",
+  "ערד": "south",
+  "ערבה": "south",
 }
 
 /** Region of an event via its area; null when the area isn't mapped. */

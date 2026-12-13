@@ -206,10 +206,147 @@ for (const [id, { hostId, ...details }] of Object.entries(demoDetails)) {
   Object.assign(events[id], details, { host: hosts[hostId] })
 }
 
+/* ---------------------------------------------------------------------------------------------
+ * DEMO EVENTS — temporary sample activities added so the home carousels have enough cards to show dragging and
+ * arrow navigation (requested by the site owner). Titles, places, dates, prices and texts are made up; each uses a
+ * photo of its own. Remove this block (and the ids in upcomingIds / selectedRetreatIds) before launch.
+ * ------------------------------------------------------------------------------------------- */
+type DemoEvent = Omit<SiteEvent, "host"> & { hostId: string }
+const demoEvents: DemoEvent[] = [
+  {
+    id: "beginner-yoga",
+    title: "יוגה למתחילים",
+    location: "סטודיו שקד, הרצליה",
+    area: "הרצליה",
+    dates: { month: 1, from: 14 },
+    time: "18:30",
+    image: asset("hd/about-mat.jpg"),
+    price: 90,
+    about: "שיעור פתיחה רגוע למי שרוצה להתחיל לתרגל יוגה. נלמד תנוחות בסיס, נשימה נכונה והרפיה, בקצב איטי ועם התאמות אישיות. מזרנים וציוד עזר יחכו בסטודיו.",
+    hostId: "tamar-golan",
+  },
+  {
+    id: "kinneret-sunset",
+    title: "מדיטציית שקיעה בכנרת",
+    location: "חוף צמח, כנרת",
+    area: "כנרת",
+    dates: { month: 1, from: 22 },
+    time: "16:45",
+    image: asset("hd/about-nature.jpg"),
+    price: 80,
+    about: "מדיטציה מודרכת על שפת הכנרת בשעת השקיעה. נתחיל בהליכה שקטה לאורך החוף, נשב לתרגול נשימה ונסיים בכמה דקות של שקט מול המים. כדאי להביא שמיכה או כרית ישיבה.",
+    hostId: "noa-levi",
+  },
+  {
+    id: "mindful-weaving",
+    title: "סדנת אריגה מודעת",
+    location: "סטודיו נול, ירושלים",
+    area: "ירושלים",
+    dates: { month: 1, from: 28 },
+    time: "10:00",
+    image: asset("hd/19244.jpg"),
+    price: 260,
+    about: "סדנת אריגה על נול שולחני, כתרגול של קשב ונוכחות. כל משתתף יארוג פיסה קטנה משלו ויקח אותה הביתה. כל החומרים כלולים ואין צורך בניסיון קודם.",
+    hostId: "ron-almog",
+  },
+  {
+    id: "handstand-workshop",
+    title: "סדנת עמידות ידיים",
+    location: "סטודיו אור, תל אביב",
+    area: "תל אביב",
+    dates: { month: 2, from: 5 },
+    time: "11:00",
+    image: asset("hd/6d380.jpg"),
+    price: 180,
+    about: "סדנה ממוקדת לבניית עמידת ידיים בטוחה: חיזוק כתפיים ומרכז הגוף, עבודה ליד הקיר ותרגילי איזון. מתאימה למתרגלים עם ניסיון בסיסי ביוגה.",
+    hostId: "tamar-golan",
+  },
+  {
+    id: "community-circle",
+    title: "מעגל שיתוף וחיבור",
+    location: "בית העם, ירושלים",
+    area: "ירושלים",
+    dates: { month: 2, from: 12 },
+    time: "20:00",
+    image: asset("hd/089e8.jpg"),
+    price: 60,
+    about: "ערב קהילתי חם של שיחה, הקשבה ושיתוף באווירה אינטימית. נפתח בתרגול נשימה קצר, נמשיך במעגל שיחה מונחה ונסיים בתה וכיבוד קל.",
+    hostId: "maya-cohen",
+  },
+  {
+    id: "breath-imagery",
+    title: "נשימה ודמיון מודרך",
+    location: "מרכז אננדה, תל אביב",
+    area: "תל אביב",
+    dates: { month: 2, from: 19 },
+    time: "19:00",
+    image: asset("hd/2af54.jpg"),
+    price: 110,
+    about: "ערב של תרגילי נשימה ודמיון מודרך להפחתת מתחים ולשינה טובה יותר. נתרגל בשכיבה, בקצב נינוח, עם כלים פשוטים שאפשר לקחת הביתה לתרגול יומי.",
+    hostId: "noa-levi",
+  },
+  {
+    id: "desert-tea-retreat",
+    title: "ריטריט תה ושקט במדבר",
+    location: "ערד",
+    area: "ערד",
+    dates: { month: 3, from: 5, to: 7 },
+    image: asset("hd/71e6d.jpg"),
+    price: 1350,
+    about: "סופשבוע של שקט במדבר: טקסי תה בזריחה, מדיטציה בישיבה ובהליכה, וערבים סביב האש. הלינה בבקתות מדבר פשוטות והארוחות צמחוניות.",
+    hostId: "uri-shahar",
+  },
+  {
+    id: "arava-meditation",
+    title: "ריטריט מדיטציה בערבה",
+    location: "צוקים, ערבה",
+    area: "ערבה",
+    dates: { month: 3, from: 19, to: 21 },
+    image: asset("hd/80ed4.jpg"),
+    price: 1750,
+    about: "שלושה ימים של תרגול מדיטציה מול נופי הערבה: ישיבות בוקר וערב, הנחיה אישית קצרה וזמן חופשי להליכות במדבר. מתאים למתחילים ולמתרגלים.",
+    hostId: "daniel-aviram",
+  },
+  {
+    id: "carmel-yoga-writing",
+    title: "יוגה וכתיבה בכרמל",
+    location: "עין הוד, כרמל",
+    area: "כרמל",
+    dates: { month: 4, from: 2, to: 4 },
+    image: asset("hd/about-olive.jpg"),
+    price: 1650,
+    about: "ריטריט שמשלב תרגול יוגה בוקר עם סדנאות כתיבה אישית בין עצי הזית של הכרמל. נכתוב, נתרגל ונשתף בקבוצה קטנה ותומכת. אין צורך בניסיון קודם בכתיבה.",
+    hostId: "yael-barak",
+  },
+]
+for (const { hostId, ...event } of demoEvents) events[event.id] = { ...event, host: hosts[hostId] }
+
 /* Home page sections, in display order. */
 export const featuredIds = ["yoga-by-the-sea", "yoga-among-olives", "crater-sunrise"]
-export const upcomingIds = ["sound-meditation", "desert-vipassana", "galilee-yoga-retreat"]
-export const selectedRetreatIds = ["nature-connection", "galilee-yoga-retreat", "desert-vipassana"]
+export const upcomingIds = [
+  "sound-meditation",
+  "desert-vipassana",
+  "galilee-yoga-retreat",
+  // Demo events (see DEMO EVENTS above).
+  "beginner-yoga",
+  "kinneret-sunset",
+  "mindful-weaving",
+  "handstand-workshop",
+  "community-circle",
+  "breath-imagery",
+]
+export const selectedRetreatIds = [
+  "nature-connection",
+  "galilee-yoga-retreat",
+  "desert-vipassana",
+  // Demo events (see DEMO EVENTS above).
+  "desert-tea-retreat",
+  "arava-meditation",
+  "carmel-yoga-writing",
+  // The other retreats on the site.
+  "crater-sunrise",
+  "yoga-among-olives",
+]
 
 export const byIds = (ids: string[]) => ids.map((id) => events[id])
 

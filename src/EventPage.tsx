@@ -1,3 +1,4 @@
+import Rail from "./Rail"
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react"
 import { badgeLabel, hostHref, listingHref, priceLabel, relatedEvents, sharePath, splitLocation, type Host, type SiteEvent } from "./data"
 import { formatEventDates } from "./dates"
@@ -189,11 +190,15 @@ export default function EventPage({ event, onBack }: { event: SiteEvent; onBack:
             className=""
             title={related.sameArea ? `עוד ב${event.area}` : "אירועים נוספים"}
           />
-          {/* Desktop (lg): a grid — a rail with no scrollbar is hard to move with a mouse. */}
-          <div className="-mx-4 mt-4 flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain scroll-px-4 px-4 pb-2 lg:mx-0 lg:grid lg:grid-cols-3 lg:gap-6 lg:overflow-visible lg:px-0 lg:pb-0">
-            {relatedItems.map((item) => (
-              <EventCard event={item} key={item.id} size="rail" />
-            ))}
+          {/* The home rails' carousel (drag, arrows, swipe), edge to edge of the panel. */}
+          <div className="-mx-4 mt-4 lg:-mx-8">
+            <Rail className="lg:scroll-px-8 lg:px-8" label={related.sameArea ? `עוד ב${event.area}` : "אירועים נוספים"}>
+              {relatedItems.map((item) => (
+                <li className="flex shrink-0 snap-start" key={item.id}>
+                  <EventCard event={item} size="rail" />
+                </li>
+              ))}
+            </Rail>
           </div>
         </section>
         )}
