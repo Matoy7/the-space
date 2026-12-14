@@ -32,8 +32,8 @@ function Portrait({ host }: { host: Host }) {
   )
 }
 
-function HostCard({ entry }: { entry: Entry }) {
-  const { host, tags } = entry
+/** Instructor card (directory): portrait, name, role, expertise tags, short bio and a profile link. */
+export function HostCard({ host, tags = hostExpertise(host) }: { host: Host; tags?: ExpertiseTag[] }) {
   const href = hostHref(host.id)
   return (
     <article className={`${cardClass} flex gap-4 p-4`}>
@@ -152,7 +152,7 @@ export default function HostsPage() {
         <ul className="mx-4 mt-4 flex flex-col gap-4 lg:grid lg:grid-cols-2 lg:gap-6">
           {results.map((d) => (
             <li key={d.host.id}>
-              <HostCard entry={d} />
+              <HostCard host={d.host} tags={d.tags} />
             </li>
           ))}
         </ul>

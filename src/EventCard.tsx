@@ -64,6 +64,9 @@ export function PricePill({ event, large = false }: { event: SiteEvent; large?: 
 export default function EventCard({ event, size }: { event: SiteEvent; size: CardSize }) {
   const s = sizes[size]
   const featured = size === "featured"
+  // Heading level follows the page outline: featured slides and listing cards sit directly under the page's h1
+  // (h2); rail and row cards sit under a section h2 (h3).
+  const Heading = featured || size === "list" ? "h2" : "h3"
   // The ::after overlay makes the whole card the tap target for this link.
   const link = (
     <a className="after:absolute after:inset-0 after:content-['']" href={eventHref(event.id)}>
@@ -94,7 +97,7 @@ export default function EventCard({ event, size }: { event: SiteEvent; size: Car
         {featured && (
           <div className="absolute inset-x-0 bottom-0 flex flex-col justify-end bg-gradient-to-t from-black/75 via-black/35 to-transparent px-4 pt-16 pb-4 text-white lg:from-black/50 lg:via-black/15 lg:px-8 lg:pt-32 lg:pb-8 lg:[text-shadow:0_1px_16px_rgba(0,0,0,0.25)]">
             {/* Desktop: a lighter, longer fade plus a soft text shadow keep the type legible without a heavy black band. */}
-            <h3 className={`font-bold ${s.title}`}>{link}</h3>
+            <Heading className={`font-bold ${s.title}`}>{link}</Heading>
             <p className="mt-1 flex items-center gap-1 text-meta text-white/90 lg:mt-2 lg:gap-2 lg:text-title">
               <MapPinIcon className="size-4 lg:size-5" size={16} />
               {event.location}
@@ -110,7 +113,7 @@ export default function EventCard({ event, size }: { event: SiteEvent; size: Car
         </div>
         {!featured && (
           <>
-            <h3 className={`mt-2 font-bold text-ink ${s.title}`}>{link}</h3>
+            <Heading className={`mt-2 font-bold text-ink ${s.title}`}>{link}</Heading>
             <p className="mt-1 text-meta text-ink-muted">{event.location}</p>
           </>
         )}

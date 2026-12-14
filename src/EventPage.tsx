@@ -4,7 +4,7 @@ import { badgeLabel, hostHref, listingHref, priceLabel, relatedEvents, sharePath
 import { formatEventDates } from "./dates"
 import { CalendarIcon, ChevronBackIcon, ChevronForwardIcon, MapPinIcon, ShareIcon, TagIcon } from "./icons"
 import EventCard from "./EventCard"
-import { Photo, RegisterButton, SectionHeader, iconButtonClass, textLinkClass } from "./ui"
+import { Photo, RegisterButton, SectionHeader, Toast, iconButtonClass, textLinkClass } from "./ui"
 
 /* Composition follows the approved reference (390px): 183px of photo above a sheet with 24px rounded corners,
    ~58px detail rows with 40px icon circles, a small-card rail, and a fixed registration bar. The reference is laid
@@ -12,7 +12,7 @@ import { Photo, RegisterButton, SectionHeader, iconButtonClass, textLinkClass } 
 
 const heroControl = iconButtonClass("photo")
 
-function DetailRow({ icon, primary, secondary, action }: { icon: ReactNode; primary: string; secondary?: string; action?: ReactNode }) {
+export function DetailRow({ icon, primary, secondary, action }: { icon: ReactNode; primary: string; secondary?: string; action?: ReactNode }) {
   return (
     <li className="flex min-h-[58px] items-center gap-4 py-2">
       <span className="flex size-10 shrink-0 items-center justify-center rounded-control bg-control text-ink">{icon}</span>
@@ -26,7 +26,7 @@ function DetailRow({ icon, primary, secondary, action }: { icon: ReactNode; prim
 }
 
 /** Short summary clamped to three lines; "להמשך קריאה" appears only when the text is actually cut off. */
-function About({ text }: { text: string }) {
+export function About({ text }: { text: string }) {
   const [expanded, setExpanded] = useState(false)
   const [overflows, setOverflows] = useState(false)
   const ref = useRef<HTMLParagraphElement>(null)
@@ -63,7 +63,7 @@ function About({ text }: { text: string }) {
   )
 }
 
-function HostRow({ host }: { host: Host }) {
+export function HostRow({ host }: { host: Host }) {
   return (
     <section aria-label="מדריך האירוע" className="border-t border-line py-4">
       {/* The whole row opens the instructor's profile. */}
@@ -204,14 +204,7 @@ export default function EventPage({ event, onBack }: { event: SiteEvent; onBack:
         )}
       </main>
 
-      {toast && (
-        <p
-          className="fixed inset-x-0 bottom-[calc(env(safe-area-inset-bottom)+96px)] z-30 mx-auto w-fit rounded-control bg-ink px-4 py-2 text-meta text-white"
-          role="status"
-        >
-          {toast}
-        </p>
-      )}
+      {toast && <Toast className="fixed inset-x-0 bottom-[calc(env(safe-area-inset-bottom)+96px)] z-30 mx-auto">{toast}</Toast>}
 
       <div className="fixed inset-x-0 bottom-0 z-20 rounded-t-sheet bg-surface px-4 py-4 pb-[calc(env(safe-area-inset-bottom)+16px)] shadow-bar">
         <div className="flex items-center justify-between gap-4 lg:mx-auto lg:max-w-content lg:px-4">

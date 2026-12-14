@@ -41,6 +41,12 @@ jobs:
       - name: Build
         run: pnpm build # vite.config.ts sets base to /the-space/ for builds
 
+      # The component catalogue, published next to the site at /the-space/storybook/. A Storybook failure never
+      # blocks the site deploy.
+      - name: Build Storybook
+        continue-on-error: true
+        run: pnpm build-storybook --quiet && cp -r storybook-static dist/storybook
+
       - name: Configure Pages
         uses: actions/configure-pages@v6
 

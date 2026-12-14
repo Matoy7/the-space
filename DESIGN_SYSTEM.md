@@ -1,6 +1,7 @@
 # המרחב — Design System
 
-One system for every page, on phones, tablets and desktop. Tokens live in `src/index.css` (`@theme`); the shared
+One system for every page, on phones, tablets and desktop. The live catalogue of every component is Storybook:
+`pnpm storybook` (local, port 6006) or https://matoy7.github.io/the-space/storybook/ (published with the site). Tokens live in `src/index.css` (`@theme`); the shared
 controls live in `src/ui.tsx`; cards in `src/EventCard.tsx`; carousels in `src/Rail.tsx`. Pages use these — they
 do not restyle controls locally.
 

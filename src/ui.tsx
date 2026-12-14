@@ -105,6 +105,15 @@ export function PageHero({ title, subtitle, photo }: { title: string; subtitle: 
   )
 }
 
+/** Short confirmation (e.g. "הקישור הועתק"): dark pill announced to screen readers. Position it where it's used. */
+export function Toast({ children, className = "" }: { children: ReactNode; className?: string }) {
+  return (
+    <p className={`w-fit rounded-control bg-ink px-4 py-2 text-meta text-white ${className}`} role="status">
+      {children}
+    </p>
+  )
+}
+
 /** Empty / no-results block, with an optional supporting action. */
 export function EmptyState({ text, action }: { text: string; action?: ReactNode }) {
   return (

@@ -1,0 +1,58 @@
+import { Meta } from "@storybook/addon-docs/blocks"
+
+<Meta title="Introduction" />
+
+# המרחב — component library
+
+Every story here renders the **real application components** from `src/` with the app's own global styles
+(`src/index.css`: tokens, the Assistant font, focus ring) and the same providers. Nothing is restyled or copied for
+Storybook. Hebrew RTL is the default; the toolbar's **Direction** menu switches to LTR, the **Viewport** menu
+previews Phone 320 / 390, Tablet 768, Laptop 1024 and Desktop 1440.
+
+Before building something new, find it here and reuse it. The rules behind it are in `DESIGN_SYSTEM.md`.
+
+## Running
+
+```sh
+pnpm storybook          # dev server on http://localhost:6006
+pnpm build-storybook    # static build into storybook-static/
+```
+
+## Structure
+
+| Section | What it holds |
+|---|---|
+| Foundations | Colours, typography, spacing, radius & shadows, icons, breakpoints, logo — read live from `index.css` |
+| Layout | Page column / content / reading widths, section header, page hero, listing grid |
+| Navigation | Header (desktop, tablet, phone), mobile drawer, category circles, footer |
+| Buttons & Actions | Button, icon button, text link, register button |
+| Cards | Event card (featured / rail / list / row), featured carousel, region card, instructor card, contact invitation |
+| Forms & Inputs | Text field (all states, date, phone), chips & tags, the contact and join forms with validation |
+| Feedback & Overlays | Toast, empty state, filter sheet, location sheet (unused) |
+| Specialized | Card carousel, price & date, booking blocks |
+| Pages | Every route rendered by the real app |
+
+## Where components live
+
+| Component | Source |
+|---|---|
+| `buttonClass`, `iconButtonClass`, `chipClass`, `tagClass`, `textLinkClass`, field classes, `cardClass`, `PageHero`, `SectionHeader`, `EmptyState`, `Toast`, `RegisterButton`, `Photo` | `src/ui.tsx` |
+| `AppHeader`, `DesktopHeader`, `EventSiteHeader`, `CategoryStrip`, `CategoryContext` | `src/SiteHeader.tsx` |
+| `SiteFooter` | `src/SiteFooter.tsx` |
+| `SideDrawer`, `FilterSheet`, `LocationSheet` | own files |
+| `EventCard`, `PricePill`, `EventDate` | `src/EventCard.tsx` |
+| `FeaturedCarousel` | `src/FeaturedCarousel.tsx` |
+| `Rail`, `railItem` | `src/Rail.tsx` |
+| `RegionCard`, `RegionCarousel` | `src/RegionCarousel.tsx` |
+| `HostCard` | `src/HostsPage.tsx` |
+| `DetailRow`, `HostRow` | `src/EventPage.tsx` |
+| `ContactCta` | `src/ContactPage.tsx` |
+| `Logo`, icons | `src/Logo.tsx`, `src/icons.tsx` |
+
+Controls are class helpers (not wrapper components) because the same look is applied to `<a>`, `<button>` and
+`<label>` elements; their stories document the variants as controls.
+
+## Accessibility
+
+The **Accessibility** panel runs axe on every story. Interactive stories (`play`) click, type and press keys on the
+real components: menu, drawer focus return, filter chips, carousel arrows, form validation.
