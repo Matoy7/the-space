@@ -54,7 +54,7 @@ export function PricePill({ event, large = false }: { event: SiteEvent; large?: 
   return (
     <span
       aria-label={`מחיר: ${label}`}
-      className={`flex h-8 shrink-0 items-center rounded-control bg-primary-soft px-4 text-title font-bold whitespace-nowrap text-primary-ink ${large ? "lg:h-10 lg:px-4 lg:text-title lg:font-semibold" : ""}`}
+      className={`flex h-8 shrink-0 items-center rounded-control bg-badge px-4 text-title font-bold whitespace-nowrap text-badge-ink ${large ? "lg:h-10 lg:px-4 lg:text-title lg:font-semibold" : ""}`}
     >
       {label}
     </span>

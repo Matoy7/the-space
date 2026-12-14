@@ -61,12 +61,12 @@ export function iconButtonClass(variant: IconButtonVariant = "soft", extra = "")
 /** Selectable chip (filters, expertise, regions): 40px, selected = primary. Use with aria-checked / aria-pressed. */
 export function chipClass(selected: boolean, extra = "") {
   return `inline-flex h-10 shrink-0 items-center rounded-control border px-4 text-meta font-medium whitespace-nowrap ${pressable} ${
-    selected ? "border-primary bg-primary text-white" : "border-transparent bg-control text-ink hover:bg-sand active:bg-sand"
+    selected ? "border-primary bg-primary text-white" : "border-transparent bg-sand text-ink hover:bg-line active:bg-line"
   } ${extra}`
 }
 
 /** Static tag / badge (not interactive): 32px. */
-export const tagClass = "inline-flex h-8 shrink-0 items-center rounded-control bg-control px-4 text-meta font-medium text-ink"
+export const tagClass = "inline-flex h-8 shrink-0 items-center rounded-control bg-sand px-4 text-meta font-medium text-ink"
 
 /** Accent text action ("הצג הכל", "להמשך קריאה", "פתיחה במפות"): 40px tall touch area, padding pulled into the edge. */
 export const textLinkClass = `inline-flex h-10 shrink-0 items-center gap-1 rounded-control px-2 text-meta font-semibold text-accent hover:bg-control active:bg-sand ${pressable}`
@@ -84,7 +84,7 @@ export const fieldLabelClass = "mb-2 block text-meta font-semibold text-ink"
 export const fieldErrorClass = "mt-1 text-meta text-danger"
 
 /** Card shell: every card on the site (events, regions, instructors, join steps). Interactive cards add cardHover. */
-export const cardClass = "overflow-hidden rounded-card border border-line/60 bg-surface shadow-card"
+export const cardClass = "overflow-hidden rounded-card border border-line/60 bg-card shadow-card"
 export const cardHover = "transition-shadow duration-200 hover:shadow-raised"
 
 /**

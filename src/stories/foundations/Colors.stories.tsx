@@ -73,7 +73,8 @@ const pairs: [string, string, string][] = [
   ["ink-subtle", "surface", "Placeholders (≥3:1)"],
   ["accent", "page", "Links"],
   ["danger", "surface", "Errors"],
-  ["primary-ink", "primary-soft", "Price badge"],
+  ["badge-ink", "badge", "Price badge"],
+  ["ink", "card", "Text on cards"],
   ["footer-muted", "footer", "Footer links"],
 ]
 

@@ -18,7 +18,8 @@ Semantic tokens (Tailwind: `bg-*`, `text-*`, `border-*`).
 |---|---|---|---|
 | Primary background | `page` | `#fdf7f3` | Every page, every screen size |
 | Secondary background | `subtle` | `#f4efeb` | Empty states, inset wells, upload area |
-| Surface | `surface` | `#fbf9f6` | Cards, panels, sheets, fields |
+| Surface | `surface` | `#fbf9f6` | Panels, sheets, fields |
+| Card | `card` | `#f0e7de` | Every card (event, region, instructor, join step) — the header's cream |
 | Control fill | `control` | `#f0e7de` | Secondary buttons, chips, tags, icon circles, the header bar |
 | Pressed / placeholder | `sand` | `#eae2d7` | Hover/pressed fill of controls, image placeholders, controls on the header bar |
 | Border / divider | `line` | `#e3d9cc` | 1px borders and dividers |
@@ -26,7 +27,8 @@ Semantic tokens (Tailwind: `bg-*`, `text-*`, `border-*`).
 | Secondary text | `ink-muted` | `#6b645c` | Descriptions, metadata |
 | Muted text | `ink-subtle` | `#8a8279` | Placeholders, disabled labels only |
 | Primary action | `primary` / `primary-pressed` | `#61674e` / `#4f543f` | Olive: register, send, apply, show results; selected chips; switches |
-| Primary soft | `primary-soft` / `primary-ink` | `#e8e6dc` / `#313526` | Price badge |
+| Price badge | `badge` / `badge-ink` | `#49382e` / `#f5e9d9` | The footer's brown with ivory text — prices stand out on cards |
+| Primary soft | `primary-soft` / `primary-ink` | `#e8e6dc` / `#313526` | Soft olive fills (join step numbers) |
 | Accent | `accent` / `accent-pressed` | `#8c442d` / `#733724` | Terracotta: text links, active navigation, icons, required marks |
 | Error | `danger` | `#b42318` | Field errors |
 | Success | `success` | `#4d6b3c` | Reserved for confirmations |
@@ -38,7 +40,7 @@ Rules: olive is the single action colour (one primary button per view); terracot
 for filled buttons; errors use `danger`, not the brand accent. Overlays on photos: black at 40–75% only.
 
 Contrast (WCAG): ink/page 15.6 · ink-muted/page 5.5 · white/primary 5.9 · accent/page 6.6 · danger/surface 6.3 ·
-footer-muted/footer 6.8 · ink-subtle/surface 3.6 (placeholders only).
+footer-muted/footer 6.8 · badge-ink/badge 9.3 · ink-muted/card 4.8 · ink-subtle/surface 3.6 (placeholders only).
 
 ## 2. Typography
 
@@ -95,11 +97,11 @@ Avatars and status dots are circles (`rounded-full`); everything else uses the t
 |---|---|---|
 | Button | `buttonClass(variant, size, extra)` | `primary` (olive) · `secondary` (control); `md` 48px · `sm` 40px; hover/active darken, focus ring, disabled 50% |
 | Icon button | `iconButtonClass(variant, extra)` | 44px pill; `soft` (control) · `ghost` · `bar` (on the header) · `photo` (over images) |
-| Chip | `chipClass(selected)` | 40px; selected = primary, else control; use with `aria-checked`/`aria-pressed` |
-| Tag / badge | `tagClass` | 32px, static |
+| Chip | `chipClass(selected)` | 40px; selected = primary, else sand (reads on cards and the page); use with `aria-checked`/`aria-pressed` |
+| Tag / badge | `tagClass` | 32px, static, sand fill (reads on cards and the page) |
 | Text link | `textLinkClass` | Accent, 40px touch height ("הצג הכל", "להמשך קריאה", maps) |
 | Field | `fieldClass(invalid)`, `fieldSurface`, `fieldLabelClass`, `fieldErrorClass` | 48px, surface fill, line border, `danger` when invalid; visible labels on every form |
-| Card shell | `cardClass`, `cardHover` | 16px radius, line/60 border, surface, `shadow-card`; hover `shadow-raised` |
+| Card shell | `cardClass`, `cardHover` | 16px radius, line/60 border, `card` fill, `shadow-card`; hover `shadow-raised` |
 | Page hero | `<PageHero title subtitle photo>` | 176px / 256px (lg), right-hand shade, h1 + subtitle |
 | Section header | `<SectionHeader title actionHref>` | H2 + accent "הצג הכל" |
 | Empty state | `<EmptyState text action>` | `subtle` block, muted text, optional secondary-sm action |

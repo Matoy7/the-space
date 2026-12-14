@@ -31,7 +31,8 @@
   /* Backgrounds */
   --color-page: #fdf7f3; /* primary background (ivory), every page and screen size */
   --color-subtle: #f4efeb; /* secondary background: inset areas, empty states, field wells */
-  --color-surface: #fbf9f6; /* cards, panels, sheets, fields */
+  --color-surface: #fbf9f6; /* panels, sheets, fields */
+  --color-card: #f0e7de; /* every card: the header's cream, so cards stand off the ivory page */
   --color-control: #f0e7de; /* control fill (secondary buttons, chips, tags, icon circles) and the header bar */
   --color-sand: #eae2d7; /* pressed / hover fill of controls; image placeholders; controls on the header bar */
   --color-line: #e3d9cc; /* borders and dividers */
@@ -42,8 +43,10 @@
   /* Actions and accents */
   --color-primary: #61674e; /* olive: primary actions (register, submit, apply), selected chips, switches */
   --color-primary-pressed: #4f543f;
-  --color-primary-soft: #e8e6dc; /* price badge */
+  --color-primary-soft: #e8e6dc; /* soft olive fills (join step numbers) */
   --color-primary-ink: #313526; /* text on primary-soft */
+  --color-badge: #49382e; /* price badge: the footer's deep brown */
+  --color-badge-ink: #f5e9d9; /* text on the price badge (footer ivory) */
   --color-accent: #8c442d; /* terracotta: text links, active navigation, icons, required marks */
   --color-accent-pressed: #733724;
   /* Feedback */
